@@ -10,6 +10,8 @@ export interface SelectOption {
 defineProps<{
   label?: string
   hint?: string
+  /** Texto del tooltip "i" junto a la etiqueta. */
+  info?: string
   error?: string
   required?: boolean
   options: SelectOption[]
@@ -22,7 +24,7 @@ const id = useId()
 </script>
 
 <template>
-  <BaseField :label="label" :hint="hint" :error="error" :required="required" :for="id">
+  <BaseField :label="label" :hint="hint" :info="info" :error="error" :required="required" :for="id">
     <select :id="id" v-model="model" class="control select" :required="required" :disabled="disabled">
       <option v-if="placeholder !== undefined" value="">{{ placeholder }}</option>
       <option v-for="option in options" :key="option.value" :value="option.value">{{ option.label }}</option>

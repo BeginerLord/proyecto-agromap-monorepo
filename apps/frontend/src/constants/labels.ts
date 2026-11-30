@@ -106,3 +106,16 @@ export const toOptions = <T extends string>(record: Record<T, string | { label: 
     value,
     label: typeof item === 'string' ? item : item.label,
   }))
+
+/** Textos de ayuda (tooltips) de las cosechas. */
+export const HARVEST_HELP = {
+  quality:
+    'Valoración del producto cosechado. Alta: buen tamaño y color, sin daños ni plagas. ' +
+    'Media: aceptable, con defectos menores (es el valor por defecto). Baja: con daños, plagas o ' +
+    'maduración irregular; hay que seleccionarlo antes de usarlo. Es informativa: no cambia ningún cálculo.',
+  quantity: 'Kilos totales recogidos en esta cosecha. Al editarla no puede quedar por debajo de lo ya usado en jornadas.',
+  used: 'Kilos de esta cosecha que ya se usaron en jornadas de entrega. Haz clic en el valor para ver en qué jornadas y cuántos kilos en cada una.',
+  available:
+    'Kilos que aún no se han usado en jornadas: cosechado − usado en jornadas. La barra muestra el porcentaje ' +
+    'que queda. Baja al registrar una jornada con esta cosecha y vuelve a subir si la jornada se edita o elimina.',
+} as const

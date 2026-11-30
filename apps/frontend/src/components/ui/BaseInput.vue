@@ -5,6 +5,8 @@ import BaseField from './BaseField.vue'
 defineProps<{
   label?: string
   hint?: string
+  /** Texto del tooltip "i" junto a la etiqueta. */
+  info?: string
   error?: string
   required?: boolean
   type?: string
@@ -20,7 +22,7 @@ const id = useId()
 </script>
 
 <template>
-  <BaseField :label="label" :hint="hint" :error="error" :required="required" :for="id">
+  <BaseField :label="label" :hint="hint" :info="info" :error="error" :required="required" :for="id">
     <input
       :id="id"
       v-model="model"

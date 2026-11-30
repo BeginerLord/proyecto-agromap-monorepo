@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, watch } from 'vue'
 import { BaseButton, BaseInput, BaseModal, BaseSelect, BaseTextarea } from '@/components/ui'
-import { HARVEST_QUALITY, toOptions } from '@/constants/labels'
+import { HARVEST_HELP, HARVEST_QUALITY, toOptions } from '@/constants/labels'
 import { useAsyncAction } from '@/composables/useAsyncAction'
 import type { Crop, Harvest, HarvestQuality } from '@/models'
 import { cropService, harvestService } from '@/services'
@@ -78,8 +78,8 @@ async function submit() {
       </p>
       <div class="grid grid--2">
         <BaseInput v-model="form.harvestedAt" label="Fecha" type="date" required />
-        <BaseInput v-model="form.quantityKg" label="Cantidad (kg)" type="number" :min="Math.max(usedKg, 0.1)" step="0.01" required />
-        <BaseSelect v-model="form.quality" label="Calidad" :options="toOptions(HARVEST_QUALITY)" />
+        <BaseInput v-model="form.quantityKg" label="Cantidad (kg)" type="number" :min="Math.max(usedKg, 0.1)" step="0.01" required :info="HARVEST_HELP.quantity" />
+        <BaseSelect v-model="form.quality" label="Calidad" :options="toOptions(HARVEST_QUALITY)" :info="HARVEST_HELP.quality" />
       </div>
       <BaseTextarea v-model="form.notes" label="Notas" :rows="2" />
     </form>

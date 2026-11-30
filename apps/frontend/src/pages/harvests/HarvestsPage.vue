@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import HarvestFormModal from '@/components/harvests/HarvestFormModal.vue'
-import { BaseBadge, BaseButton, BaseCard, BaseModal, BasePagination, EmptyState, PageHeader, ProgressBar } from '@/components/ui'
+import { BaseBadge, BaseButton, BaseCard, BaseModal, BasePagination, EmptyState, InfoTip, PageHeader, ProgressBar } from '@/components/ui'
 import { useAsyncAction } from '@/composables/useAsyncAction'
 import { usePaginatedList } from '@/composables/usePaginatedList'
-import { HARVEST_QUALITY, ROLE_GROUPS } from '@/constants'
+import { HARVEST_HELP, HARVEST_QUALITY, ROLE_GROUPS } from '@/constants'
 import type { Crop, Distribution, Harvest, HarvestQuery } from '@/models'
 import { cropService, distributionService, harvestService } from '@/services'
 import { useAuthStore } from '@/stores/auth.store'
@@ -80,10 +80,10 @@ onMounted(async () => {
               <th>Fecha</th>
               <th>Cultivo</th>
               <th>Predio</th>
-              <th>Calidad</th>
-              <th>Cosechado</th>
-              <th>Usado en jornadas</th>
-              <th style="width: 220px">Disponible</th>
+              <th>Calidad<InfoTip :text="HARVEST_HELP.quality" label="Qué significa la calidad" /></th>
+              <th>Cosechado<InfoTip :text="HARVEST_HELP.quantity" label="Qué significa cosechado" /></th>
+              <th>Usado en jornadas<InfoTip :text="HARVEST_HELP.used" label="Qué significa usado en jornadas" /></th>
+              <th style="width: 220px">Disponible<InfoTip :text="HARVEST_HELP.available" label="Qué significa disponible" /></th>
               <th></th>
             </tr>
           </thead>
@@ -100,8 +100,15 @@ onMounted(async () => {
                 <button type="button" class="link num" @click="openUsage(harvest)">{{ formatKg(usedKg(harvest)) }}</button>
               </td>
               <td>
-                <div class="avail">
-                  <ProgressBar :value="harvestService.availableRatio(harvest)" tone="sun" />
+                <div
+                  class="avail"
+                  :title="`${formatKg(harvest.availableKg)} disponibles de ${formatKg(harvest.quantityKg)} (${harvestService.availableRatio(harvest)} %)`"
+                >
+                  <ProgressBar
+                    :value="harvestService.availableRatio(harvest)"
+                    tone="sun"
+                    :label="`Disponible: ${harvestService.availableRatio(harvest)} %`"
+                  />
                   <span class="num">{{ formatKg(harvest.availableKg) }}</span>
                 </div>
               </td>
