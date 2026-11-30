@@ -71,6 +71,7 @@ async function submit() {
         type="password"
         autocomplete="current-password"
         required
+        revealable
       />
       <BaseInput
         v-model="form.password"

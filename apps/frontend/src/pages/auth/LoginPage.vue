@@ -39,6 +39,7 @@ async function submit() {
         type="password"
         autocomplete="current-password"
         required
+        revealable
       />
       <p v-if="error" class="auth-form__error" role="alert">{{ error }}</p>
       <BaseButton type="submit" block :loading="pending">Iniciar sesión</BaseButton>
