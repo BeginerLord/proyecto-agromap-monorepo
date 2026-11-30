@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, useId, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import PlotMap from '@/components/map/PlotMap.vue'
-import { BaseButton, BaseIcon, BaseInput, BaseModal, BaseSelect, BaseTextarea } from '@/components/ui'
+import { BaseButton, BaseCombobox, BaseIcon, BaseInput, BaseModal, BaseSelect, BaseTextarea } from '@/components/ui'
 import { SUN_EXPOSURE, WATER_ACCESS, toOptions } from '@/constants/labels'
 import { useAsyncAction } from '@/composables/useAsyncAction'
 import { useGeolocation } from '@/composables/useGeolocation'
@@ -23,7 +23,7 @@ async function useMyLocation() {
 }
 
 const districts = ref<District[]>([])
-const districtListId = useId()
+const districtNames = computed(() => districts.value.map((d) => d.name))
 
 /** Si lo escrito ya existe (aunque cambien mayúsculas o tildes) se reutiliza; si no, se registra como nuevo. */
 const districtMatch = computed(() => districtService.match(districts.value, form.value.district))
@@ -81,19 +81,16 @@ async function submit() {
         <legend class="eyebrow">Identificación</legend>
         <div class="grid grid--2">
           <BaseInput v-model="form.name" label="Nombre del predio" required :error="fieldErrors.name" />
-          <BaseInput
+          <BaseCombobox
             v-model="form.district"
             label="Corregimiento"
-            :list="districtListId"
-            placeholder="Escribe o elige…"
-            autocomplete="off"
+            :options="districtNames"
+            placeholder="Elige de la lista o escribe uno nuevo"
             required
             :hint="districtHint"
+            :create-label="(v) => `Nuevo: se registrará «${titleName(v)}» al guardar`"
             info="Si el corregimiento no está en la lista, escríbelo y quedará registrado para los próximos predios. No se duplica: «martinez», «MARTÍNEZ» y «Martínez» son el mismo."
           />
-          <datalist :id="districtListId">
-            <option v-for="d in districts" :key="d.id" :value="d.name" />
-          </datalist>
           <BaseInput v-model="form.ownerName" label="Propietario" required :error="fieldErrors['owner.name']" />
           <BaseInput v-model="form.ownerPhone" label="Teléfono" type="tel" />
           <BaseInput v-model="form.address" label="Referencia / dirección" />

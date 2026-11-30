@@ -33,7 +33,7 @@ export const FARM = {
   name: 'Granja Avícola Doctora Pollo',
   ownerName: 'Granja Avícola Doctora Pollo',
   municipality: 'Cereté',
-  district: 'Granja Doctora Pollo',
+  district: 'Ciénaga de Oro',
   /** [lng, lat] */
   coordinates: [-75.613497, 8.922939] as [number, number],
   areaM2: 20000,
