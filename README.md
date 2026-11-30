@@ -1,10 +1,10 @@
 # AgroMap-Cereté
 
 Herramienta de mapeo y seguimiento de cultivos en predios periurbanos (Martínez y Mateo Gómez) para
-fortalecer la seguridad alimentaria de los estudiantes mediante jornadas de apoyo alimentario (entre semana
+fortalecer la seguridad alimentaria de los estudiantes mediante jornadas de entrega de almuerzos (entre semana
 y fines de semana) del Centro Tutorial Cereté – Universidad de Cartagena.
 
-Incluye un **sitio público** (predios con fotos de evidencia, jornadas de apoyo y experiencias de la
+Incluye un **sitio público** (predios con fotos de evidencia, jornadas de entrega y experiencias de la
 comunidad) y un **panel de administración** para el equipo del proyecto.
 
 Monorepo administrado con **pnpm workspaces**:
@@ -48,8 +48,18 @@ Cada registro indica si el dato es real o estimado, su estado (pendiente / por v
 - `SEED_PHOTOS_DIR=D:/Workspace/Datos pnpm seed` sube además las 23 fotos de evidencia (en WebP), asociadas
   a su lote o al predio.
 
-Las credenciales de prueba están en `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` (`apps/backend/.env`) y
-en `apps/backend/src/scripts/seed.ts`.
+Las cuentas iniciales se crean con `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` y
+`SEED_AGRONOMIST_EMAIL` / `SEED_AGRONOMIST_PASSWORD` (`apps/backend/.env`, obligatorias para el seed).
+No hay contraseñas escritas en el código.
+
+El registro público de cuentas está cerrado (`ALLOW_REGISTRATION=false`): al panel solo entran el
+**Administrador** (acceso total) y el **Ingeniero agrónomo** (no gestiona usuarios ni configuración de sensores).
+
+### Corrección de datos del 30/11/2026
+
+`pnpm --filter @agromap/backend fix:2026-11-30` (con `-- --dry` para simular) asigna los kg por cultivo,
+completa los kg de las cosechas del Excel y reasigna las 35 jornadas de entrega a las cosechas que existían
+en su fecha. Es idempotente (marca en la colección `migrations`); ya se aplicó en producción.
 
 ```bash
 pnpm dev
@@ -84,12 +94,11 @@ nginx sirve el build de Vue y hace de proxy de `/api`, `/uploads` y `/docs` haci
 cookies de sesión son del mismo origen. Los datos de Mongo y las fotos subidas persisten en los volúmenes
 `mongo-data` y `uploads` (`docker compose down -v` los borra).
 
-### Acceso al panel sin login (temporal)
+### Acceso al panel sin login (desactivado)
 
-Mientras `AUTH_BYPASS=true` (`apps/backend/.env`) y `VITE_AUTH_BYPASS=true` (`apps/frontend/.env` y el
-`build.args` del frontend en `docker-compose.yml`), el panel funciona **sin iniciar sesión**: la API
-atiende cada petición como el primer administrador activo y todo lo que se registre queda a su nombre.
-Para volver a exigir login, pon ambas variables en `false` y reconstruye (`docker compose up -d --build`).
+El login es obligatorio: `AUTH_BYPASS=false` (`apps/backend/.env`) y `VITE_AUTH_BYPASS=false`
+(`apps/frontend/.env` y `build.args` en `docker-compose.yml`). Si alguna vez se pone en `true`, la API
+atiende las peticiones sin sesión como el primer administrador activo; no lo actives en producción.
 
 ## Scripts (raíz)
 
@@ -129,7 +138,7 @@ sesión se invalidan los anteriores (`tokenVersion`). El frontend nunca lee ni g
 
 **Roles:** `admin`, `agronomist`, `farmer`, `student`.
 
-**Módulos:** auth, usuarios, dashboard, predios, cultivos, bitácora, cosechas, jornadas de apoyo,
+**Módulos:** auth, usuarios, dashboard, predios, cultivos, bitácora, cosechas, jornadas de entrega,
 evidencias (fotos), experiencias (comentarios con moderación), estadísticas y reportes
 (`GET /reports/summary`: producción y entregas por mes y especie, cultivos, bitácora y predios; exportable
 a CSV o PDF desde `/panel/reports`), sitio público y sensores.
