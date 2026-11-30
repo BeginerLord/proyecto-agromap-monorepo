@@ -27,7 +27,6 @@ import {
   ACTIVITIES,
   DATASET_NAME,
   FARM,
-  GENERAL_NOTES,
   HARVESTS,
   LOTS,
   REFERENCE_SCHEDULE,
@@ -46,6 +45,12 @@ const agronomistEmail = seedEnv('SEED_AGRONOMIST_EMAIL')
 const agronomistPassword = seedEnv('SEED_AGRONOMIST_PASSWORD')
 const photosDir = process.env.SEED_PHOTOS_DIR?.trim()
 const refresh = process.argv.includes('--refresh')
+
+/** Resumen corto y sencillo de la granja para el usuario final (el detalle técnico vive en el Excel). */
+const FARM_SUMMARY =
+  'La granja tiene 3.573 m² productivos; las hortalizas ocupan el 6 %. Los cinco cultivos se sembraron el 7 de julio ' +
+  'de 2026. La fecha de siembra y la primera cosecha de berenjena son datos reales; las demás fechas son estimadas y ' +
+  'están pendientes de confirmar con el agrónomo.'
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
@@ -103,13 +108,6 @@ async function ensureUsers() {
 }
 
 async function seedPlot(adminId: Types.ObjectId) {
-  const units = FARM.units
-    .map((unit) => `${unit.name}: ${unit.areaM2.toLocaleString('es-CO')} m² (${unit.share.toLocaleString('es-CO')} %)`)
-    .join('; ')
-  const assumptions = GENERAL_NOTES.filter((n) => ['Fecha base', 'Datos reales vs estimados', 'Supuesto de siembra'].includes(n.topic))
-    .map((n) => `${n.topic}: ${n.note}`)
-    .join('\n')
-
   return upsert(
     PlotModel,
     { name: FARM.name },
@@ -125,7 +123,7 @@ async function seedPlot(adminId: Types.ObjectId) {
       areaM2: FARM.areaM2,
       characterization: {
         landUseHistory: FARM.landUseHistory,
-        notes: `Unidades agrícolas (${DATASET_NAME}): ${units}.\nLas hortalizas ocupan el 6,2 % del área productiva.\n\n${assumptions}`,
+        notes: FARM_SUMMARY,
       },
       status: 'active',
       createdBy: adminId,
