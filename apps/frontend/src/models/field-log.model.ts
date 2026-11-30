@@ -1,4 +1,4 @@
-import type { CropRef, ISODate, PaginationQuery, PlotRef, Timestamps, UserRef } from './common.model'
+import type { CropRef, HarvestRef, ISODate, PaginationQuery, PlotRef, Timestamps, UserRef } from './common.model'
 import type { RecordTraceability } from './traceability.model'
 
 export type FieldLogType =
@@ -29,6 +29,8 @@ export interface FieldLog extends Timestamps {
   id: string
   crop: CropRef
   plot: PlotRef
+  /** Cosecha relacionada (opcional). */
+  harvest?: HarvestRef | null
   date: ISODate
   type: FieldLogType
   description: string
@@ -42,6 +44,8 @@ export interface FieldLog extends Timestamps {
 
 export interface FieldLogPayload {
   cropId: string
+  /** null = quitar la cosecha relacionada al editar. */
+  harvestId?: string | null
   date?: ISODate
   type: FieldLogType
   description: string
@@ -51,6 +55,7 @@ export interface FieldLogPayload {
 export interface FieldLogQuery extends PaginationQuery {
   cropId?: string
   plotId?: string
+  harvestId?: string
   type?: FieldLogType
   source?: FieldLogSource
 }

@@ -14,3 +14,10 @@ export interface CropRef {
   species: string
   variety?: string
 }
+
+export interface HarvestRef {
+  id: string
+  harvestedAt: Date
+  quantityKg: number
+  traceability?: { code?: string }
+}

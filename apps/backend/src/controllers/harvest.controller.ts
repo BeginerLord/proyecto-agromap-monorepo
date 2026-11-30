@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import type { CreateHarvestDto, HarvestQueryDto, IdParamDto } from '../dtos/index.js'
+import type { CreateHarvestDto, HarvestQueryDto, IdParamDto, UpdateHarvestDto } from '../dtos/index.js'
 import type { IHarvestService } from '../interfaces/services/index.js'
 import { currentUser } from '../middlewares/index.js'
 
@@ -14,6 +14,9 @@ export class HarvestController {
     const harvest = await this.harvests.create(request.body, currentUser(request))
     return reply.status(201).send(harvest)
   }
+
+  update = (request: FastifyRequest<{ Params: IdParamDto; Body: UpdateHarvestDto }>) =>
+    this.harvests.update(request.params.id, request.body)
 
   remove = async (request: FastifyRequest<{ Params: IdParamDto }>, reply: FastifyReply) => {
     await this.harvests.remove(request.params.id)

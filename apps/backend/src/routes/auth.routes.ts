@@ -1,6 +1,8 @@
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox'
 import { controllers } from '../container.js'
 import { AuthResponseDto, LoginDto, MessageResponseDto, RegisterDto, errorResponses } from '../dtos/index.js'
+import { env } from '../config/env.js'
+import { ForbiddenException } from '../exceptions/index.js'
 import { authenticate } from '../middlewares/index.js'
 
 export const authRoutes: FastifyPluginAsyncTypebox = async (app) => {
@@ -9,12 +11,16 @@ export const authRoutes: FastifyPluginAsyncTypebox = async (app) => {
 
   app.post('/register', {
     config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
+    // El panel es solo para el equipo (Administrador e Ingeniero agrónomo): el registro está cerrado
+    preHandler: async () => {
+      if (!env.auth.allowRegistration) throw new ForbiddenException('El registro de cuentas está deshabilitado')
+    },
     schema: {
       tags,
       summary: 'Registrar cuenta (rol estudiante)',
-      description: 'Crea la cuenta y deja la sesión iniciada mediante cookies httpOnly.',
+      description: 'Deshabilitado salvo que ALLOW_REGISTRATION=true. Crea la cuenta y deja la sesión iniciada mediante cookies httpOnly.',
       body: RegisterDto,
-      response: { 201: AuthResponseDto, 400: errorResponses[400], 409: errorResponses[409] },
+      response: { 201: AuthResponseDto, 400: errorResponses[400], 403: errorResponses[403], 409: errorResponses[409] },
     },
     handler: ctrl.register,
   })

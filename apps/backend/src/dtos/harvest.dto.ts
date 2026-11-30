@@ -28,6 +28,13 @@ export const CreateHarvestDto = Type.Object(
 )
 export type CreateHarvestDto = Static<typeof CreateHarvestDto>
 
+/** El cultivo no se cambia: si se registró en el cultivo equivocado, se elimina y se vuelve a registrar. */
+export const UpdateHarvestDto = Type.Partial(Type.Omit(CreateHarvestDto, ['cropId']), {
+  additionalProperties: false,
+  minProperties: 1,
+})
+export type UpdateHarvestDto = Static<typeof UpdateHarvestDto>
+
 export const HarvestQueryDto = Type.Object({
   ...PaginationQueryDto.properties,
   cropId: Type.Optional(ObjectId),

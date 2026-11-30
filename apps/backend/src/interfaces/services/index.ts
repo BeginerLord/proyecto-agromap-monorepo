@@ -17,6 +17,8 @@ import type {
   RegisterDto,
   UpdateCropDto,
   UpdateDeviceDto,
+  UpdateDistributionDto,
+  UpdateHarvestDto,
   UpdateFieldLogDto,
   UpdatePlotDto,
   UpdateUserDto,
@@ -100,6 +102,7 @@ export interface IHarvestService {
   list(query: HarvestQueryDto): Promise<PaginatedResult<Harvest>>
   getById(id: string): Promise<Harvest>
   create(dto: CreateHarvestDto, actor: AuthUser): Promise<Harvest>
+  update(id: string, dto: UpdateHarvestDto): Promise<Harvest>
   remove(id: string): Promise<void>
 }
 
@@ -107,6 +110,8 @@ export interface IDistributionService {
   list(query: DistributionQueryDto): Promise<PaginatedResult<Distribution>>
   getById(id: string): Promise<Distribution>
   create(dto: CreateDistributionDto, actor: AuthUser): Promise<Distribution>
+  update(id: string, dto: UpdateDistributionDto): Promise<Distribution>
+  remove(id: string): Promise<void>
 }
 
 export interface IDashboardService {

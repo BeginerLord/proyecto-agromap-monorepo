@@ -11,7 +11,7 @@ const open = ref(false)
 const links = [
   { to: ROUTE_NAMES.HOME, label: 'Inicio' },
   { to: ROUTE_NAMES.PUBLIC_PLOTS, label: 'Puntos periurbanos' },
-  { to: ROUTE_NAMES.PUBLIC_DISTRIBUTIONS, label: 'Jornadas de apoyo' },
+  { to: ROUTE_NAMES.PUBLIC_DISTRIBUTIONS, label: 'Jornadas de entrega' },
   { to: ROUTE_NAMES.PUBLIC_EXPERIENCES, label: 'Experiencias' },
 ]
 </script>

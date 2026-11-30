@@ -25,7 +25,7 @@ onMounted(async () => {
     <PageHeader
       eyebrow="Voces de la comunidad"
       title="Experiencias"
-      description="Estudiantes, familias agricultoras, docentes y voluntarios cuentan cómo viven las jornadas de apoyo y el trabajo en los predios."
+      description="Estudiantes, familias agricultoras, docentes y voluntarios cuentan cómo viven las jornadas de entrega y el trabajo en los predios."
     />
 
     <div class="layout">

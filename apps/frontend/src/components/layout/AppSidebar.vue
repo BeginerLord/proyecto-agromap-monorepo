@@ -31,7 +31,7 @@ const sections: { title: string; items: NavItem[] }[] = [
     title: 'Alimentos',
     items: [
       { to: ROUTE_NAMES.HARVESTS, label: 'Cosechas', icon: 'basket' },
-      { to: ROUTE_NAMES.DISTRIBUTIONS, label: 'Jornadas de apoyo', icon: 'calendar' },
+      { to: ROUTE_NAMES.DISTRIBUTIONS, label: 'Jornadas de entrega', icon: 'calendar' },
     ],
   },
   {

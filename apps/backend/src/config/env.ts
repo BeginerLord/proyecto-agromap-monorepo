@@ -58,6 +58,8 @@ export const env = Object.freeze({
   auth: {
     /** Modo temporal: el panel funciona sin login (se usa el administrador principal). */
     bypass: toBoolean('AUTH_BYPASS', false),
+    /** Registro público de cuentas (rol estudiante). Apagado: solo existen las cuentas creadas por el equipo. */
+    allowRegistration: toBoolean('ALLOW_REGISTRATION', false),
   },
 
   jwt: {

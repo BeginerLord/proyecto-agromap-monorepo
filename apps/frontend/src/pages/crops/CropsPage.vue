@@ -9,7 +9,7 @@ import { CROP_STATUS, EVIDENCE_TYPES, ROLE_GROUPS, toOptions } from '@/constants
 import type { Crop, CropQuery, CropStatus, Plot } from '@/models'
 import { cropService, plotService } from '@/services'
 import { useAuthStore } from '@/stores/auth.store'
-import { formatDate } from '@/utils/format'
+import { formatDate, formatKg } from '@/utils/format'
 
 const auth = useAuthStore()
 const canField = computed(() => auth.hasRole(ROLE_GROUPS.FIELD_TEAM))
@@ -90,6 +90,7 @@ onMounted(async () => {
             <div><dt class="faint">Siembra</dt><dd>{{ formatDate(crop.plantedAt) }}</dd></div>
             <div><dt class="faint">Cosecha est.</dt><dd>{{ formatDate(crop.expectedHarvestAt) }}</dd></div>
             <div><dt class="faint">Plantas</dt><dd class="num">{{ crop.plantCount ?? '—' }}</dd></div>
+            <div><dt class="faint">Cantidad</dt><dd class="num">{{ formatKg(crop.quantityKg) }}</dd></div>
           </dl>
           <CropProgress :crop="crop" />
           <details v-if="crop.traceability" class="crop__trace">
@@ -170,7 +171,7 @@ onMounted(async () => {
 }
 .crop__facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-2);
   margin: 0;
   font-size: var(--text-sm);

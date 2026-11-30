@@ -1,6 +1,6 @@
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox'
 import { controllers } from '../container.js'
-import { ROLE_GROUPS } from '../constants/roles.js'
+import { ROLE_GROUPS, ROLES } from '../constants/roles.js'
 import {
   CreateDeviceDto,
   DeviceListResponseDto,
@@ -24,6 +24,8 @@ export const sensorRoutes: FastifyPluginAsyncTypebox = async (app) => {
   const tags = ['Sensores (adapter)']
   const security = [{ cookieAuth: [] }]
   const managers = [authenticate, authorize(...ROLE_GROUPS.MANAGERS)]
+  // Alta, cambios y baja de dispositivos (umbrales, proveedor) son configuración: solo el administrador
+  const adminOnly = [authenticate, authorize(ROLES.ADMIN)]
 
   app.get('/providers', {
     preHandler: [authenticate],
@@ -56,7 +58,7 @@ export const sensorRoutes: FastifyPluginAsyncTypebox = async (app) => {
   })
 
   app.post('/devices', {
-    preHandler: managers,
+    preHandler: adminOnly,
     schema: {
       tags,
       security,
@@ -68,7 +70,7 @@ export const sensorRoutes: FastifyPluginAsyncTypebox = async (app) => {
   })
 
   app.patch('/devices/:id', {
-    preHandler: managers,
+    preHandler: adminOnly,
     schema: {
       tags,
       security,
@@ -81,7 +83,7 @@ export const sensorRoutes: FastifyPluginAsyncTypebox = async (app) => {
   })
 
   app.delete('/devices/:id', {
-    preHandler: managers,
+    preHandler: adminOnly,
     schema: {
       tags,
       security,

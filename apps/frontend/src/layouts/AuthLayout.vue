@@ -24,7 +24,7 @@ import { ROUTE_NAMES } from '@/constants'
         <h2>Del predio periurbano a la mesa de los estudiantes.</h2>
         <p>
           Georreferencia los predios de Martínez y Mateo Gómez, planifica cultivos de ciclo corto y
-          anticipa qué alimentos estarán disponibles en cada jornada de apoyo.
+          anticipa qué alimentos estarán disponibles en cada jornada de entrega.
         </p>
       </div>
     </section>

@@ -78,6 +78,7 @@ export interface CreateCropData {
   cycleDays?: number
   areaM2?: number
   plantCount?: number
+  quantityKg?: number
   notes?: string
   createdBy?: string
 }
@@ -90,6 +91,7 @@ export interface ICropRepository extends IBaseRepository<Crop, CreateCropData> {
 export interface CreateFieldLogData {
   crop: string
   plot: string
+  harvest?: string | null
   date: Date
   type: FieldLogType
   description: string
@@ -124,7 +126,7 @@ export interface IHarvestRepository extends IBaseRepository<Harvest, CreateHarve
   releaseKg(id: string, quantityKg: number): Promise<void>
 }
 
-// ─── Distribuciones (jornadas de apoyo) ──────────────────
+// ─── Distribuciones (jornadas de entrega) ────────────────
 export interface CreateDistributionData {
   date: Date
   title: string

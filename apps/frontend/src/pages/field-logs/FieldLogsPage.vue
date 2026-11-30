@@ -13,6 +13,7 @@ import { useAuthStore } from '@/stores/auth.store'
 const auth = useAuthStore()
 const crops = shallowRef<Crop[]>([])
 const formOpen = ref(false)
+const editing = ref<FieldLog | null>(null)
 const { run } = useAsyncAction()
 
 const { items, meta, loading, filters, page, load } = usePaginatedList<FieldLog, FieldLogQuery>(
@@ -20,8 +21,15 @@ const { items, meta, loading, filters, page, load } = usePaginatedList<FieldLog,
   { search: '', type: '' as FieldLogType, source: '' as FieldLogSource },
 )
 
+// El backend solo permite editar/eliminar al autor o al administrador; las alertas de sensor no se editan
 const canRemove = (log: FieldLog) =>
   (!!log.author && log.author.id === auth.user?.id) || auth.hasRole([ROLES.ADMIN])
+const canEdit = (log: FieldLog) => log.source !== 'sensor' && canRemove(log)
+
+function openForm(log: FieldLog | null = null) {
+  editing.value = log
+  formOpen.value = true
+}
 const typeOptions = toOptions(FIELD_LOG_TYPES).filter((option) => SENSORS_ENABLED || option.value !== 'sensor_alert')
 const sourceOptions = [
   { value: 'manual', label: 'Registradas por el equipo' },
@@ -52,9 +60,17 @@ onMounted(async () => {
       "
     >
       <template #actions>
-        <BaseButton icon="plus" @click="formOpen = true">Nuevo registro</BaseButton>
+        <BaseButton icon="plus" @click="openForm()">Nuevo registro</BaseButton>
       </template>
     </PageHeader>
+
+    <BaseCard class="about">
+      <p>
+        <strong>¿Qué es la bitácora?</strong> Es el diario de campo del proyecto: aquí se anota, con fecha y responsable,
+        cada actividad u observación sobre un cultivo (siembra, riego, abono, control de plagas, cosecha…). Cada registro
+        puede ligarse, si se quiere, a una cosecha concreta, para saber qué se hizo con ella y dejar su trazabilidad.
+      </p>
+    </BaseCard>
 
     <BaseCard>
       <div class="filters">
@@ -63,15 +79,20 @@ onMounted(async () => {
         <BaseSelect v-if="SENSORS_ENABLED" v-model="filters.source" :options="sourceOptions" placeholder="Todos los orígenes" />
       </div>
       <EmptyState v-if="!loading && !items.length" icon="notebook" title="Sin registros" description="Agrega la primera actividad de campo." />
-      <FieldLogList v-else :logs="items" :removable="canRemove" @remove="remove" />
+      <FieldLogList v-else :logs="items" :removable="canRemove" :editable="canEdit" @remove="remove" @edit="openForm" />
       <BasePagination v-model="page" :meta="meta" />
     </BaseCard>
 
-    <FieldLogFormModal v-model:open="formOpen" :crops="crops" @saved="load" />
+    <FieldLogFormModal v-model:open="formOpen" :crops="crops" :log="editing" @saved="load" />
   </div>
 </template>
 
 <style scoped>
+.about {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
 .filters {
   display: grid;
   grid-template-columns: minmax(240px, 1.5fr) repeat(2, minmax(180px, 1fr));

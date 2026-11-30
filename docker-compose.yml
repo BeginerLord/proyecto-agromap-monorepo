@@ -48,7 +48,7 @@ services:
       dockerfile: apps/frontend/Dockerfile
       args:
         # Panel sin login (temporal): mantener igual que AUTH_BYPASS en apps/backend/.env
-        VITE_AUTH_BYPASS: "true"
+        VITE_AUTH_BYPASS: "false"
     restart: unless-stopped
     depends_on:
       backend:

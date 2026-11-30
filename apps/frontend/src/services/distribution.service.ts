@@ -1,9 +1,11 @@
 import { distributionsApi } from '@/api'
-import type { DistributionPayload, DistributionQuery } from '@/models'
+import type { DistributionPayload, DistributionQuery, UpdateDistributionPayload } from '@/models'
 
 export const distributionService = {
   list: (query: DistributionQuery) => distributionsApi.list(query),
   create: (payload: DistributionPayload) => distributionsApi.create(payload),
+  update: (id: string, payload: UpdateDistributionPayload) => distributionsApi.update(id, payload),
+  remove: (id: string) => distributionsApi.remove(id),
 
   /** Fecha de hoy en formato yyyy-mm-dd (valor por defecto de una nueva jornada). */
   today(from = new Date()): string {

@@ -87,9 +87,14 @@ const services = {
     ),
   ),
   crops: new CropService(repositories.crops, repositories.plots, repositories.harvests),
-  fieldLogs: new FieldLogService(repositories.fieldLogs, repositories.crops),
-  harvests: new HarvestService(repositories.harvests, repositories.crops),
-  distributions: new DistributionService(repositories.distributions, repositories.harvests),
+  fieldLogs: new FieldLogService(repositories.fieldLogs, repositories.crops, repositories.harvests),
+  harvests: new HarvestService(repositories.harvests, repositories.crops, repositories.distributions),
+  distributions: new DistributionService(
+    repositories.distributions,
+    repositories.harvests,
+    repositories.media,
+    repositories.comments,
+  ),
   dashboard: new DashboardService(
     repositories.plots,
     repositories.crops,

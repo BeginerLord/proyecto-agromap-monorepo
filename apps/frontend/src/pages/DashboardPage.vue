@@ -40,7 +40,7 @@ onMounted(async () => {
     <PageHeader
       eyebrow="Resumen"
       :title="`Hola, ${firstName}`"
-      description="Esto es lo que está pasando en los predios y en las jornadas de apoyo alimentario."
+      description="Esto es lo que está pasando en los predios y en las jornadas de entrega de almuerzos."
     >
       <template #actions>
         <BaseButton variant="secondary" icon="notebook" @click="router.push({ name: ROUTE_NAMES.FIELD_LOGS })">
@@ -62,11 +62,11 @@ onMounted(async () => {
           :hint="`de ${formatKg(summary.harvest.harvestedKg)} cosechados`"
         />
         <StatCard
-          label="Estudiantes beneficiados"
+          label="Almuerzos entregados"
           :value="formatNumber(summary.distributions.beneficiaries)"
           icon="users"
           tone="water"
-          :hint="`${summary.distributions.count} ${summary.distributions.count === 1 ? 'entrega' : 'entregas'} · ${formatKg(summary.distributions.distributedKg)}`"
+          :hint="`${summary.distributions.count} ${summary.distributions.count === 1 ? 'jornada de entrega' : 'jornadas de entrega'} · ${formatKg(summary.distributions.distributedKg)} de cosecha`"
         />
       </div>
 

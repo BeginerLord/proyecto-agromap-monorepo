@@ -27,6 +27,8 @@ import type {
   SensorReading,
   SyncResult,
   UpdateCropPayload,
+  UpdateDistributionPayload,
+  UpdateHarvestPayload,
   UpdateUserPayload,
   User,
   UserQuery,
@@ -57,12 +59,15 @@ export const fieldLogsApi = {
   list: (query: FieldLogQuery = {}) =>
     request.get<Paginated<FieldLog>>('/field-logs', { params: cleanParams(query) }),
   create: (payload: FieldLogPayload) => request.post<FieldLog>('/field-logs', payload),
+  update: (id: string, payload: Partial<FieldLogPayload>) => request.patch<FieldLog>(`/field-logs/${id}`, payload),
   remove: (id: string) => request.delete(`/field-logs/${id}`),
 }
 
 export const harvestsApi = {
   list: (query: HarvestQuery = {}) => request.get<Paginated<Harvest>>('/harvests', { params: cleanParams(query) }),
+  get: (id: string) => request.get<Harvest>(`/harvests/${id}`),
   create: (payload: HarvestPayload) => request.post<Harvest>('/harvests', payload),
+  update: (id: string, payload: UpdateHarvestPayload) => request.patch<Harvest>(`/harvests/${id}`, payload),
   remove: (id: string) => request.delete(`/harvests/${id}`),
 }
 
@@ -70,6 +75,9 @@ export const distributionsApi = {
   list: (query: DistributionQuery = {}) =>
     request.get<Paginated<Distribution>>('/distributions', { params: cleanParams(query) }),
   create: (payload: DistributionPayload) => request.post<Distribution>('/distributions', payload),
+  update: (id: string, payload: UpdateDistributionPayload) =>
+    request.patch<Distribution>(`/distributions/${id}`, payload),
+  remove: (id: string) => request.delete(`/distributions/${id}`),
 }
 
 export const sensorsApi = {

@@ -14,6 +14,7 @@ defineProps<{
   required?: boolean
   options: SelectOption[]
   placeholder?: string
+  disabled?: boolean
 }>()
 
 const model = defineModel<string>()
@@ -22,7 +23,7 @@ const id = useId()
 
 <template>
   <BaseField :label="label" :hint="hint" :error="error" :required="required" :for="id">
-    <select :id="id" v-model="model" class="control select" :required="required">
+    <select :id="id" v-model="model" class="control select" :required="required" :disabled="disabled">
       <option v-if="placeholder !== undefined" value="">{{ placeholder }}</option>
       <option v-for="option in options" :key="option.value" :value="option.value">{{ option.label }}</option>
     </select>

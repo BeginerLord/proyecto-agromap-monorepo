@@ -20,6 +20,7 @@ const form = reactive({
   cycleDays: '' as number | '',
   plantCount: '' as number | '',
   areaM2: '' as number | '',
+  quantityKg: '' as number | '',
   notes: '',
 })
 const { pending, fieldErrors, run } = useAsyncAction()
@@ -36,6 +37,7 @@ watch(open, (value) => {
     cycleDays: crop?.cycleDays ?? '',
     plantCount: crop?.plantCount ?? '',
     areaM2: crop?.areaM2 ?? '',
+    quantityKg: crop?.quantityKg ?? '',
     notes: crop?.notes ?? '',
   })
 })
@@ -58,6 +60,7 @@ async function submit() {
     cycleDays: num(form.cycleDays),
     plantCount: num(form.plantCount),
     areaM2: num(form.areaM2),
+    quantityKg: num(form.quantityKg),
     notes: form.notes.trim() || undefined,
   }
   const saved = await run(
@@ -98,6 +101,14 @@ const plotOptions = computed(() => props.plots.map((plot) => ({ value: plot.id, 
         />
         <BaseInput v-model="form.plantCount" label="N.º de plantas" type="number" min="0" />
         <BaseInput v-model="form.areaM2" label="Área sembrada (m²)" type="number" min="0" />
+        <BaseInput
+          v-model="form.quantityKg"
+          label="Cantidad (kg)"
+          type="number"
+          min="0"
+          step="0.1"
+          hint="Kilogramos producidos o estimados del cultivo"
+        />
       </div>
       <BaseTextarea v-model="form.notes" label="Notas" :rows="3" />
     </form>

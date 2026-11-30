@@ -3,7 +3,7 @@ import BaseIcon from '@/components/ui/BaseIcon.vue'
 import type { PublicDistribution } from '@/models'
 import PhotoGallery from './PhotoGallery.vue'
 
-/** Relato de una jornada de apoyo: año, estudiantes atendidos y fotos. */
+/** Relato de una jornada de entrega: año, almuerzos entregados y fotos. */
 defineProps<{ distribution: PublicDistribution; compact?: boolean }>()
 
 const yearOf = (date: string) => new Date(date).getFullYear()
@@ -17,7 +17,7 @@ const yearOf = (date: string) => new Date(date).getFullYear()
         <h3>{{ distribution.title }}</h3>
       </div>
       <div class="story__kpis">
-        <span><BaseIcon name="users" :size="16" /> <strong class="num">{{ distribution.beneficiaries }}</strong> estudiantes</span>
+        <span><BaseIcon name="users" :size="16" /> <strong class="num">{{ distribution.beneficiaries }}</strong> almuerzos entregados</span>
         <span v-if="distribution.commentCount">
           <BaseIcon name="notebook" :size="16" /> {{ distribution.commentCount }} experiencias
         </span>

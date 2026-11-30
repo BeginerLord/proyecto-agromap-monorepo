@@ -73,13 +73,13 @@ const productionSeries = computed(() =>
   report.value
     ? [
         { name: 'Cosechado', color: 'var(--leaf-600)', values: byMonth(report.value.harvestByMonth, (r) => r.kg) },
-        { name: 'Entregado', color: 'var(--sun-500)', values: byMonth(report.value.distributionByMonth, (r) => r.kg) },
+        { name: 'Usado en jornadas', color: 'var(--sun-500)', values: byMonth(report.value.distributionByMonth, (r) => r.kg) },
       ]
     : [],
 )
 const beneficiariesSeries = computed(() =>
   report.value
-    ? [{ name: 'Estudiantes', color: 'var(--water-500)', values: byMonth(report.value.distributionByMonth, (r) => r.beneficiaries) }]
+    ? [{ name: 'Almuerzos entregados', color: 'var(--water-500)', values: byMonth(report.value.distributionByMonth, (r) => r.beneficiaries) }]
     : [],
 )
 
@@ -108,8 +108,9 @@ function exportMonthly() {
     months.value.map((m, i) => ({
       Mes: m,
       'Cosechado (kg)': productionSeries.value[0]?.values[i] ?? 0,
-      'Entregado (kg)': productionSeries.value[1]?.values[i] ?? 0,
-      'Estudiantes beneficiados': beneficiariesSeries.value[0]?.values[i] ?? 0,
+      'Usado en jornadas (kg)': productionSeries.value[1]?.values[i] ?? 0,
+      'Jornadas de entrega': report.value!.distributionByMonth.find((r) => r.month === m)?.count ?? 0,
+      'Almuerzos entregados': beneficiariesSeries.value[0]?.values[i] ?? 0,
     })),
   )
 }
@@ -122,7 +123,7 @@ function exportSpecies() {
     [...species].map((s) => ({
       Especie: s,
       'Cosechado (kg)': report.value!.harvestBySpecies.find((r) => r.species === s)?.kg ?? 0,
-      'Entregado (kg)': report.value!.distributedBySpecies.find((r) => r.species === s)?.kg ?? 0,
+      'Usado en jornadas (kg)': report.value!.distributedBySpecies.find((r) => r.species === s)?.kg ?? 0,
     })),
   )
 }
@@ -155,7 +156,7 @@ const printReport = () => window.print()
     <PageHeader
       eyebrow="Análisis"
       title="Estadísticas y reportes"
-      description="Producción de los predios, alimentos entregados en las jornadas de apoyo y actividad de campo en el periodo seleccionado."
+      description="Producción de los predios, cosechas usadas y almuerzos entregados en las jornadas de entrega, y actividad de campo en el periodo seleccionado."
     >
       <template #actions>
         <BaseButton variant="secondary" icon="download" :disabled="!report" @click="exportAll">Exportar CSV</BaseButton>
@@ -192,18 +193,18 @@ const printReport = () => window.print()
       <div class="grid grid--4">
         <StatCard label="Cosechado" :value="formatKg(report.totals.harvestedKg)" icon="basket" :hint="`${report.totals.harvests} cosechas`" />
         <StatCard
-          label="Entregado"
+          label="Usado en jornadas"
           :value="formatKg(report.totals.distributedKg)"
           icon="scale"
           tone="sun"
           :hint="`${deliveryRate}% de lo cosechado`"
         />
         <StatCard
-          label="Estudiantes beneficiados"
+          label="Almuerzos entregados"
           :value="formatNumber(report.totals.beneficiaries)"
           icon="users"
           tone="water"
-          :hint="`${report.totals.distributions} jornadas`"
+          :hint="`${report.totals.distributions} jornadas de entrega`"
         />
         <StatCard label="Actividades de campo" :value="report.totals.fieldLogs" icon="notebook" tone="soil" hint="registros de bitácora" />
       </div>
@@ -211,17 +212,17 @@ const printReport = () => window.print()
       <BaseCard>
         <template #header>
           <div>
-            <h3>Producción y entregas por mes</h3>
-            <p class="faint">Kilos cosechados en los predios frente a kilos entregados a estudiantes</p>
+            <h3>Producción y jornadas de entrega por mes</h3>
+            <p class="faint">Kilos cosechados en los predios frente a kilos usados en las jornadas de entrega</p>
           </div>
           <BaseButton size="sm" variant="ghost" icon="download" class="no-print" @click="exportMonthly">CSV</BaseButton>
         </template>
-        <BarChart :categories="monthLabels" :series="productionSeries" unit="kg" label="Kilos cosechados y entregados por mes" />
+        <BarChart :categories="monthLabels" :series="productionSeries" unit="kg" label="Kilos cosechados y usados en jornadas por mes" />
         <details class="data-table">
           <summary>Ver tabla de datos</summary>
           <table class="table">
             <thead>
-              <tr><th>Mes</th><th>Cosechado</th><th>Entregado</th><th>Estudiantes</th></tr>
+              <tr><th>Mes</th><th>Cosechado</th><th>Usado en jornadas</th><th>Almuerzos entregados</th></tr>
             </thead>
             <tbody>
               <tr v-for="(label, i) in monthLabels" :key="label">
@@ -239,11 +240,11 @@ const printReport = () => window.print()
         <BaseCard>
           <template #header>
             <div>
-              <h3>Estudiantes beneficiados por mes</h3>
-              <p class="faint">Suma de estudiantes atendidos en las jornadas</p>
+              <h3>Almuerzos entregados por mes</h3>
+              <p class="faint">Suma de almuerzos entregados en las jornadas de entrega</p>
             </div>
           </template>
-          <BarChart :categories="monthLabels" :series="beneficiariesSeries" unit="estudiantes" :height="200" label="Estudiantes beneficiados por mes" />
+          <BarChart :categories="monthLabels" :series="beneficiariesSeries" unit="almuerzos" :height="200" label="Almuerzos entregados por mes" />
         </BaseCard>
 
         <BaseCard>
@@ -262,12 +263,12 @@ const printReport = () => window.print()
           <RankBars :rows="report.harvestBySpecies.map((r) => ({ label: r.species, value: r.kg }))" unit="kg" />
         </BaseCard>
         <BaseCard>
-          <template #header><h3>Entregado por especie</h3></template>
+          <template #header><h3>Usado en jornadas por especie</h3></template>
           <RankBars
             :rows="report.distributedBySpecies.map((r) => ({ label: r.species, value: r.kg }))"
             unit="kg"
             color="var(--sun-500)"
-            empty-text="Sin entregas en el periodo"
+            empty-text="Sin jornadas de entrega en el periodo"
           />
         </BaseCard>
       </div>

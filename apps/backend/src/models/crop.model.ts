@@ -54,6 +54,8 @@ const cropSchema = new Schema(
     cycleDays: { type: Number, min: 1 },
     areaM2: { type: Number, min: 0 },
     plantCount: { type: Number, min: 0 },
+    /** Cantidad del cultivo en kilogramos (producción total o estimada del lote). */
+    quantityKg: { type: Number, min: 0 },
     notes: { type: String, trim: true },
     traceability: { type: cropTraceabilitySchema },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User' },

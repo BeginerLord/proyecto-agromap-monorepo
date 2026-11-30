@@ -9,7 +9,8 @@ import {
   UpdateFieldLogDto,
   errorResponses,
 } from '../dtos/index.js'
-import { authenticate } from '../middlewares/index.js'
+import { ROLE_GROUPS } from '../constants/roles.js'
+import { authenticate, authorize } from '../middlewares/index.js'
 
 export const fieldLogRoutes: FastifyPluginAsyncTypebox = async (app) => {
   const ctrl = controllers.fieldLogs
@@ -41,10 +42,11 @@ export const fieldLogRoutes: FastifyPluginAsyncTypebox = async (app) => {
   })
 
   app.post('/', {
+    preHandler: [authorize(...ROLE_GROUPS.FIELD_TEAM)],
     schema: {
       tags,
       security,
-      summary: 'Agregar registro a la bitácora de un cultivo',
+      summary: 'Agregar registro a la bitácora de un cultivo (opcionalmente ligado a una cosecha)',
       body: CreateFieldLogDto,
       response: { 201: FieldLogResponseDto, 404: errorResponses[404] },
     },
@@ -52,6 +54,7 @@ export const fieldLogRoutes: FastifyPluginAsyncTypebox = async (app) => {
   })
 
   app.patch('/:id', {
+    preHandler: [authorize(...ROLE_GROUPS.FIELD_TEAM)],
     schema: {
       tags,
       security,
@@ -64,6 +67,7 @@ export const fieldLogRoutes: FastifyPluginAsyncTypebox = async (app) => {
   })
 
   app.delete('/:id', {
+    preHandler: [authorize(...ROLE_GROUPS.FIELD_TEAM)],
     schema: {
       tags,
       security,

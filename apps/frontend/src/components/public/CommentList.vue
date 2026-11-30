@@ -30,7 +30,7 @@ defineProps<{ comments: PublicComment[] }>()
     v-else
     icon="users"
     title="Aún no hay experiencias publicadas"
-    description="Sé la primera persona en contar cómo vivió una jornada de apoyo."
+    description="Sé la primera persona en contar cómo vivió una jornada de entrega."
   />
 </template>
 

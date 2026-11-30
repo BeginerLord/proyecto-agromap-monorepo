@@ -8,7 +8,7 @@ export interface Harvest {
   plot: PlotRef
   harvestedAt: Date
   quantityKg: number
-  /** Kilos aún disponibles para distribuir en las jornadas de apoyo. */
+  /** Kilos aún disponibles para distribuir en las jornadas de entrega. */
   availableKg: number
   quality: HarvestQuality
   notes?: string

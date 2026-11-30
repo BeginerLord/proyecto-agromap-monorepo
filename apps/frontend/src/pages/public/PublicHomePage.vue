@@ -46,8 +46,8 @@ onMounted(async () => {
         <span class="eyebrow">Seguridad alimentaria estudiantil · Cereté</span>
         <h1>Cosechas periurbanas para el desarrollo y la sostenibilidad alimentaria.</h1>
         <p class="muted">
-          AgroMap-Cereté documenta los cultivos de ciclo corto de Martínez y Mateo Gómez y las jornadas de apoyo
-          alimentario del Centro Tutorial Cereté, que se realizan entre semana y los fines de semana.
+          AgroMap-Cereté documenta los cultivos de ciclo corto de Martínez y Mateo Gómez y las jornadas de entrega
+          de almuerzos del Centro Tutorial Cereté, que se realizan entre semana y los fines de semana.
         </p>
         <div class="row row--wrap">
           <BaseButton icon="map" @click="router.push({ name: ROUTE_NAMES.PUBLIC_PLOTS })">Ver los predios</BaseButton>
@@ -72,7 +72,7 @@ onMounted(async () => {
       <div class="stat"><strong class="num">{{ overview.plots }}</strong><span>predios periurbanos</span></div>
       <div class="stat"><strong class="num">{{ overview.activeCrops }}</strong><span>cultivos en marcha</span></div>
       <div class="stat"><strong class="num">{{ formatKg(overview.harvestedKg) }}</strong><span>cosechados</span></div>
-      <div class="stat"><strong class="num">{{ formatNumber(overview.beneficiaries) }}</strong><span>apoyos a estudiantes</span></div>
+      <div class="stat"><strong class="num">{{ formatNumber(overview.beneficiaries) }}</strong><span>almuerzos entregados</span></div>
     </section>
 
     <!-- Videos -->
@@ -132,7 +132,7 @@ onMounted(async () => {
       <header class="section__head">
         <div>
           <span class="eyebrow">Apoyo alimentario</span>
-          <h2>Últimas jornadas</h2>
+          <h2>Últimas jornadas de entrega</h2>
         </div>
         <RouterLink :to="{ name: ROUTE_NAMES.PUBLIC_DISTRIBUTIONS }">Ver todas →</RouterLink>
       </header>

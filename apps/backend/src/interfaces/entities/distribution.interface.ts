@@ -6,7 +6,7 @@ export interface DistributionItem {
   quantityKg: number
 }
 
-/** Entrega de alimentos durante una jornada de apoyo (cualquier día de la semana). */
+/** Jornada de entrega de almuerzos (cualquier día de la semana); `beneficiaries` = almuerzos entregados. */
 export interface Distribution {
   id: string
   date: Date

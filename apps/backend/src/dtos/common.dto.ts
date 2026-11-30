@@ -49,6 +49,13 @@ export const CropRefDto = Type.Object({
   variety: Type.Optional(Type.String()),
 })
 
+export const HarvestRefDto = Type.Object({
+  id: Type.String(),
+  harvestedAt: DateTime,
+  quantityKg: Type.Number(),
+  traceability: Type.Optional(Type.Object({ code: Type.Optional(Type.String()) })),
+})
+
 export const TimestampsDto = {
   createdAt: DateTime,
   updatedAt: DateTime,

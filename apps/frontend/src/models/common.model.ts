@@ -40,6 +40,13 @@ export interface PlotRef {
   name: string
 }
 
+export interface HarvestRef {
+  id: string
+  harvestedAt: ISODate
+  quantityKg: number
+  traceability?: { code?: string }
+}
+
 export interface CropRef {
   id: string
   species: string

@@ -13,6 +13,7 @@ export class FieldLogRepository
       [
         { path: 'crop', select: 'species variety' },
         { path: 'plot', select: 'name' },
+        { path: 'harvest', select: 'harvestedAt quantityKg traceability.code' },
         { path: 'author', select: 'name' },
       ],
       { date: -1 },

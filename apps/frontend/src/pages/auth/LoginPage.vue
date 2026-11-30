@@ -44,10 +44,7 @@ async function submit() {
       <BaseButton type="submit" block :loading="pending">Iniciar sesión</BaseButton>
     </form>
 
-    <p class="muted auth-form__alt">
-      ¿No tienes cuenta?
-      <RouterLink :to="{ name: ROUTE_NAMES.REGISTER }">Regístrate</RouterLink>
-    </p>
+    <p class="muted auth-form__alt">El acceso al panel es solo para el equipo del proyecto.</p>
   </div>
 </template>
 

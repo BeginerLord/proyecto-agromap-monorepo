@@ -4,7 +4,7 @@ import DeviceFormModal from '@/components/sensors/DeviceFormModal.vue'
 import SparkLine from '@/components/sensors/SparkLine.vue'
 import { BaseBadge, BaseButton, BaseCard, BaseIcon, EmptyState, PageHeader } from '@/components/ui'
 import { useAsyncAction } from '@/composables/useAsyncAction'
-import { METRIC_LABELS, ROLE_GROUPS } from '@/constants'
+import { METRIC_LABELS, ROLE_GROUPS, ROLES } from '@/constants'
 import type { Device, MetricThreshold, Plot, SensorProvider } from '@/models'
 import { plotService, sensorService, type MetricSnapshot } from '@/services'
 import { useAuthStore } from '@/stores/auth.store'
@@ -14,6 +14,8 @@ import { formatDateTime, formatNumber } from '@/utils/format'
 const auth = useAuthStore()
 const toast = useToastStore()
 const canManage = computed(() => auth.hasRole(ROLE_GROUPS.MANAGERS))
+// Alta y baja de dispositivos es configuración: solo el administrador (igual que el backend)
+const canConfigure = computed(() => auth.hasRole([ROLES.ADMIN]))
 
 const enabled = ref(true)
 const providers = shallowRef<SensorProvider[]>([])
@@ -77,7 +79,7 @@ const providerName = (key: string) => providers.value.find((p) => p.key === key)
 
 onMounted(async () => {
   await run(load)
-  if (canManage.value) plots.value = await plotService.all()
+  if (canConfigure.value) plots.value = await plotService.all()
 })
 </script>
 
@@ -89,7 +91,7 @@ onMounted(async () => {
       description="Los dispositivos se conectan mediante adapters intercambiables. Mientras llega el hardware, el simulador genera lecturas de prueba."
     >
       <template #actions>
-        <BaseButton v-if="canManage" icon="plus" :disabled="!enabled" @click="formOpen = true">Registrar dispositivo</BaseButton>
+        <BaseButton v-if="canConfigure" icon="plus" :disabled="!enabled" @click="formOpen = true">Registrar dispositivo</BaseButton>
       </template>
     </PageHeader>
 
@@ -147,7 +149,7 @@ onMounted(async () => {
           <span class="faint">Última lectura: {{ formatDateTime(device.lastSeenAt) }}</span>
           <div v-if="canManage" class="row">
             <BaseButton size="sm" variant="secondary" icon="refresh" :loading="pending" @click="sync(device)">Sincronizar</BaseButton>
-            <BaseButton size="sm" variant="ghost" icon="trash" aria-label="Eliminar" @click="remove(device)" />
+            <BaseButton v-if="canConfigure" size="sm" variant="ghost" icon="trash" aria-label="Eliminar" @click="remove(device)" />
           </div>
         </div>
       </BaseCard>

@@ -14,6 +14,8 @@ export interface Crop {
   cycleDays?: number
   areaM2?: number
   plantCount?: number
+  /** Cantidad del cultivo en kilogramos (producción total o estimada del lote). */
+  quantityKg?: number
   notes?: string
   traceability?: CropTraceability
   createdBy?: UserRef

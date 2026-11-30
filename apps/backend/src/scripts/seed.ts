@@ -34,10 +34,16 @@ import {
   type SeedMilestone,
 } from './seed-data/trazabilidad-2026.js'
 
-const adminEmail = process.env.SEED_ADMIN_EMAIL ?? 'admin@agromap.local'
-const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? 'Admin12345*'
-const agronomistEmail = 'agronomo@agromap.local'
-const agronomistPassword = 'Agro12345*'
+/** Las credenciales iniciales salen solo del .env (no hay contraseñas escritas en el código). */
+function seedEnv(name: string): string {
+  const value = process.env[name]?.trim()
+  if (!value) throw new Error(`Falta ${name} en apps/backend/.env (ver .env.example)`)
+  return value
+}
+const adminEmail = seedEnv('SEED_ADMIN_EMAIL')
+const adminPassword = seedEnv('SEED_ADMIN_PASSWORD')
+const agronomistEmail = seedEnv('SEED_AGRONOMIST_EMAIL')
+const agronomistPassword = seedEnv('SEED_AGRONOMIST_PASSWORD')
 const photosDir = process.env.SEED_PHOTOS_DIR?.trim()
 const refresh = process.argv.includes('--refresh')
 
@@ -285,8 +291,8 @@ async function seed() {
   console.log(`   Registros creados: ${counters.created} · ya existían: ${counters.existing} · actualizados: ${counters.updated}`)
   console.log(`   Predios piloto (Martínez, Mateo Gómez): ${pilotCreated ? `${pilotCreated} creados` : 'ya existían'}`)
   console.log(`   Predio: ${FARM.name} · ${LOTS.length} lotes · ${ACTIVITIES.length} actividades · ${HARVESTS.length} cosechas`)
-  console.log(`   Admin:     ${adminEmail} / ${adminPassword}`)
-  console.log(`   Agrónomo:  ${agronomistEmail} / ${agronomistPassword}`)
+  console.log(`   Admin:     ${adminEmail} (contraseña: SEED_ADMIN_PASSWORD)`)
+  console.log(`   Agrónomo:  ${agronomistEmail} (contraseña: SEED_AGRONOMIST_PASSWORD)`)
 }
 
 seed()

@@ -14,6 +14,8 @@ export interface Crop extends Timestamps {
   cycleDays?: number
   areaM2?: number
   plantCount?: number
+  /** Cantidad del cultivo en kilogramos. */
+  quantityKg?: number
   notes?: string
   traceability?: CropTraceability
   createdBy?: UserRef
@@ -29,6 +31,7 @@ export interface CropPayload {
   cycleDays?: number
   areaM2?: number
   plantCount?: number
+  quantityKg?: number
   notes?: string
 }
 

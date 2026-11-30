@@ -14,7 +14,7 @@ export const PROJECT_VIDEOS: ProjectVideo[] = [
   {
     id: 'resultado-final',
     title: 'Resultado final del proyecto',
-    description: 'El recorrido completo de AgroMap-Cereté: los cultivos, las jornadas de apoyo y lo que logramos.',
+    description: 'El recorrido completo de AgroMap-Cereté: los cultivos, las jornadas de entrega y lo que logramos.',
     src: '/uploads/agromap/videos/resultado-final.mp4',
   },
   {

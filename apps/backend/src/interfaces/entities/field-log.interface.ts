@@ -1,5 +1,5 @@
 import type { FieldLogSource, FieldLogType } from '../../constants/domain.js'
-import type { CropRef, PlotRef, UserRef } from '../common/ref.interface.js'
+import type { CropRef, HarvestRef, PlotRef, UserRef } from '../common/ref.interface.js'
 import type { RecordTraceability } from './traceability.interface.js'
 
 export interface SensorAlertInfo {
@@ -18,6 +18,8 @@ export interface FieldLog {
   id: string
   crop: CropRef
   plot: PlotRef
+  /** Cosecha asociada (opcional). */
+  harvest?: HarvestRef | null
   date: Date
   type: FieldLogType
   description: string

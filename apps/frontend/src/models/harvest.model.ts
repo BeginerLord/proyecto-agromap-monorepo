@@ -24,6 +24,8 @@ export interface HarvestPayload {
   notes?: string
 }
 
+export type UpdateHarvestPayload = Partial<Omit<HarvestPayload, 'cropId'>>
+
 export interface HarvestQuery extends PaginationQuery {
   cropId?: string
   plotId?: string

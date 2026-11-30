@@ -6,6 +6,7 @@ export interface Distribution extends Timestamps {
   title: string
   items: { harvest: string; species: string; quantityKg: number }[]
   totalKg: number
+  /** Almuerzos entregados en la jornada. */
   beneficiaries: number
   notes?: string
   createdBy: UserRef
@@ -19,7 +20,10 @@ export interface DistributionPayload {
   notes?: string
 }
 
+export type UpdateDistributionPayload = Partial<DistributionPayload>
+
 export interface DistributionQuery extends PaginationQuery {
   from?: ISODate
   to?: ISODate
+  harvestId?: string
 }

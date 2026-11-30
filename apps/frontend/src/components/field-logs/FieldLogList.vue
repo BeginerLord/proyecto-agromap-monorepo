@@ -5,8 +5,8 @@ import { EVIDENCE_TYPES, FIELD_LOG_TYPES, RECORD_STATUS } from '@/constants/labe
 import type { FieldLog } from '@/models'
 import { formatDate } from '@/utils/format'
 
-defineProps<{ logs: FieldLog[]; removable?: (log: FieldLog) => boolean }>()
-const emit = defineEmits<{ remove: [log: FieldLog] }>()
+defineProps<{ logs: FieldLog[]; removable?: (log: FieldLog) => boolean; editable?: (log: FieldLog) => boolean }>()
+const emit = defineEmits<{ remove: [log: FieldLog]; edit: [log: FieldLog] }>()
 </script>
 
 <template>
@@ -25,6 +25,15 @@ const emit = defineEmits<{ remove: [log: FieldLog] }>()
           </BaseBadge>
         </template>
         <button
+          v-if="editable?.(log)"
+          type="button"
+          class="log__remove log__edit"
+          aria-label="Editar registro"
+          @click="emit('edit', log)"
+        >
+          <BaseIcon name="edit" :size="15" />
+        </button>
+        <button
           v-if="removable?.(log)"
           type="button"
           class="log__remove"
@@ -38,6 +47,9 @@ const emit = defineEmits<{ remove: [log: FieldLog] }>()
       <span v-if="log.traceability?.dataOrigin" class="faint log__origin">Origen del dato: {{ log.traceability.dataOrigin }}</span>
       <span class="faint">
         {{ log.crop.species }} · {{ log.plot.name }} ·
+        <template v-if="log.harvest">
+          Cosecha {{ log.harvest.traceability?.code ?? formatDate(log.harvest.harvestedAt) }} ·
+        </template>
         <template v-if="log.source === 'sensor'">
           <BaseIcon name="sensor" :size="13" class="log__sensor" /> {{ log.sensor?.deviceName ?? 'Sensor' }}
         </template>
@@ -84,6 +96,9 @@ const emit = defineEmits<{ remove: [log: FieldLog] }>()
   background: none;
   color: var(--ink-3);
   cursor: pointer;
+}
+.log__edit + .log__remove {
+  margin-left: 0;
 }
 .log__remove:hover {
   color: var(--clay-500);

@@ -38,7 +38,7 @@ export const routes: RouteRecordRaw[] = [
         path: 'jornadas',
         name: ROUTE_NAMES.PUBLIC_DISTRIBUTIONS,
         component: () => import('@/pages/public/PublicDistributionsPage.vue'),
-        meta: { title: 'Jornadas de apoyo' },
+        meta: { title: 'Jornadas de entrega' },
       },
       {
         path: 'experiencias',
@@ -57,7 +57,8 @@ export const routes: RouteRecordRaw[] = [
     children: [
       { path: '', redirect: { name: ROUTE_NAMES.LOGIN } },
       { path: 'login', name: ROUTE_NAMES.LOGIN, component: () => import('@/pages/auth/LoginPage.vue'), meta: { title: 'Iniciar sesión' } },
-      { path: 'register', name: ROUTE_NAMES.REGISTER, component: () => import('@/pages/auth/RegisterPage.vue'), meta: { title: 'Crear cuenta' } },
+      // Registro público cerrado (el backend lo rechaza salvo ALLOW_REGISTRATION=true)
+      { path: 'register', name: ROUTE_NAMES.REGISTER, redirect: { name: ROUTE_NAMES.LOGIN } },
     ],
   },
 
@@ -88,7 +89,7 @@ export const routes: RouteRecordRaw[] = [
         path: 'distributions',
         name: ROUTE_NAMES.DISTRIBUTIONS,
         component: () => import('@/pages/distributions/DistributionsPage.vue'),
-        meta: { title: 'Jornadas de apoyo' },
+        meta: { title: 'Jornadas de entrega' },
       },
       {
         path: 'reports',

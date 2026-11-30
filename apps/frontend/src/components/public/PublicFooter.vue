@@ -19,7 +19,7 @@ const year = new Date().getFullYear()
       <nav class="footer__links" aria-label="Enlaces del pie de página">
         <span class="eyebrow">Explorar</span>
         <RouterLink :to="{ name: ROUTE_NAMES.PUBLIC_PLOTS }">Puntos periurbanos</RouterLink>
-        <RouterLink :to="{ name: ROUTE_NAMES.PUBLIC_DISTRIBUTIONS }">Jornadas de apoyo</RouterLink>
+        <RouterLink :to="{ name: ROUTE_NAMES.PUBLIC_DISTRIBUTIONS }">Jornadas de entrega</RouterLink>
         <RouterLink :to="{ name: ROUTE_NAMES.PUBLIC_EXPERIENCES }">Comparte tu experiencia</RouterLink>
       </nav>
 
