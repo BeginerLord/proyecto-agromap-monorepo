@@ -22,6 +22,9 @@ import type {
   UpdateFieldLogDto,
   UpdatePlotDto,
   UpdateUserDto,
+  ChangeOwnPasswordDto,
+  CreateUserDto,
+  SetPasswordDto,
   UserQueryDto,
   PaginationQueryDto,
   CommentQueryDto,
@@ -44,6 +47,7 @@ import type {
   Comment,
   Crop,
   Device,
+  District,
   Distribution,
   FieldLog,
   Harvest,
@@ -66,12 +70,17 @@ export interface IAuthService {
   refresh(refreshToken: string | undefined): Promise<AuthSession>
   logout(userId: string): Promise<void>
   me(userId: string): Promise<User>
+  /** Cambia la contraseña propia (exige la actual), cierra las demás sesiones y emite una nueva. */
+  changePassword(userId: string, dto: ChangeOwnPasswordDto): Promise<AuthSession>
 }
 
 export interface IUserService {
   list(query: UserQueryDto): Promise<PaginatedResult<User>>
   getById(id: string): Promise<User>
+  create(dto: CreateUserDto, actor: AuthUser): Promise<User>
   update(id: string, dto: UpdateUserDto, actor: AuthUser): Promise<User>
+  setPassword(id: string, dto: SetPasswordDto, actor: AuthUser): Promise<void>
+  remove(id: string, actor: AuthUser): Promise<void>
 }
 
 export interface IPlotService {
@@ -187,4 +196,9 @@ export interface IMapSnapshotService {
   isEnabled(): boolean
   ensure(plot: Plot): Promise<Plot>
   remove(plot: Plot): Promise<void>
+}
+
+export interface IDistrictService {
+  list(): Promise<District[]>
+  ensure(name: string, actor?: AuthUser): Promise<District>
 }

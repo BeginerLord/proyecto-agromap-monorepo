@@ -1,5 +1,5 @@
 import { authApi } from '@/api'
-import type { LoginPayload, RegisterPayload, User } from '@/models'
+import type { ChangeOwnPasswordPayload, LoginPayload, RegisterPayload, User } from '@/models'
 
 export const authService = {
   async login(payload: LoginPayload): Promise<User> {
@@ -18,6 +18,8 @@ export const authService = {
       return null
     }
   },
+
+  changePassword: (payload: ChangeOwnPasswordPayload) => authApi.changePassword(payload),
 
   async logout(): Promise<void> {
     await authApi.logout().catch(() => undefined)

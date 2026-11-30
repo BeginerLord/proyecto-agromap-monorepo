@@ -5,16 +5,16 @@ import MediaManager from '@/components/media/MediaManager.vue'
 import { BaseButton, BaseCard, BaseIcon, BaseModal, BasePagination, EmptyState, PageHeader } from '@/components/ui'
 import { useAsyncAction } from '@/composables/useAsyncAction'
 import { usePaginatedList } from '@/composables/usePaginatedList'
-import { ROLE_GROUPS, ROLES } from '@/constants'
+import { PERMISSIONS, ROLE_GROUPS } from '@/constants'
 import type { Distribution, DistributionQuery } from '@/models'
 import { distributionService } from '@/services'
 import { useAuthStore } from '@/stores/auth.store'
 import { formatDate, formatKg } from '@/utils/format'
 
 const auth = useAuthStore()
-// Editar: administrador e ingeniero agrónomo · Eliminar: solo administrador (igual que en el backend)
+// Editar: administrador e ingeniero agrónomo · Eliminar: administrador o quien tenga el permiso (igual que el backend)
 const canManage = computed(() => auth.hasRole(ROLE_GROUPS.MANAGERS))
-const canDelete = computed(() => auth.hasRole([ROLES.ADMIN]))
+const canDelete = computed(() => auth.can(PERMISSIONS.DISTRIBUTIONS_DELETE))
 const canField = computed(() => auth.hasRole(ROLE_GROUPS.FIELD_TEAM))
 const photosFor = ref<Distribution | null>(null)
 const photosOpen = computed({

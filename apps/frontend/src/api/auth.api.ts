@@ -1,4 +1,4 @@
-import type { LoginPayload, RegisterPayload, User } from '@/models'
+import type { ChangeOwnPasswordPayload, LoginPayload, RegisterPayload, User } from '@/models'
 import { request } from './http'
 
 interface AuthResponse {
@@ -11,4 +11,5 @@ export const authApi = {
   refresh: () => request.post<AuthResponse>('/auth/refresh'),
   me: () => request.get<AuthResponse>('/auth/me'),
   logout: () => request.post<{ message: string }>('/auth/logout'),
+  changePassword: (payload: ChangeOwnPasswordPayload) => request.patch<{ message: string }>('/auth/password', payload),
 }

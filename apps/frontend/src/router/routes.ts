@@ -1,5 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
-import { ROLE_GROUPS, ROLES, ROUTE_NAMES, SENSORS_ENABLED, type Role } from '@/constants'
+import { PERMISSIONS, ROLE_GROUPS, ROUTE_NAMES, SENSORS_ENABLED, type Permission, type Role } from '@/constants'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -9,6 +9,8 @@ declare module 'vue-router' {
     requiresAuth?: boolean
     /** Roles permitidos; si se omite, basta con estar autenticado. */
     roles?: Role[]
+    /** Permisos aceptados (basta uno); el Administrador siempre pasa. */
+    permissions?: Permission[]
     title?: string
   }
 }
@@ -111,7 +113,7 @@ export const routes: RouteRecordRaw[] = [
         path: 'users',
         name: ROUTE_NAMES.USERS,
         component: () => import('@/pages/users/UsersPage.vue'),
-        meta: { title: 'Usuarios', roles: [ROLES.ADMIN] },
+        meta: { title: 'Usuarios', permissions: [PERMISSIONS.USERS_MANAGE, PERMISSIONS.USERS_PASSWORDS] },
       },
     ],
   },

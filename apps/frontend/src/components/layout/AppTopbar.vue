@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import PasswordModal from '@/components/users/PasswordModal.vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 import { AUTH_BYPASS, ROLE_LABELS, ROUTE_NAMES } from '@/constants'
 import { useAuthStore } from '@/stores/auth.store'
@@ -8,6 +10,7 @@ import { initials } from '@/utils/format'
 const emit = defineEmits<{ toggleMenu: [] }>()
 const auth = useAuthStore()
 const router = useRouter()
+const passwordOpen = ref(false)
 
 async function logout() {
   await auth.logout()
@@ -29,10 +32,21 @@ async function logout() {
         <strong>{{ auth.user.name }}</strong>
         <small>{{ ROLE_LABELS[auth.user.role] }}</small>
       </span>
+      <button
+        v-if="!AUTH_BYPASS"
+        class="user__logout"
+        type="button"
+        title="Cambiar mi contraseña"
+        aria-label="Cambiar mi contraseña"
+        @click="passwordOpen = true"
+      >
+        <BaseIcon name="key" />
+      </button>
       <button v-if="!AUTH_BYPASS" class="user__logout" type="button" title="Cerrar sesión" aria-label="Cerrar sesión" @click="logout">
         <BaseIcon name="logout" />
       </button>
     </div>
+    <PasswordModal v-model:open="passwordOpen" />
   </header>
 </template>
 

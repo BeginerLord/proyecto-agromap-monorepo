@@ -22,6 +22,9 @@ export function registerGuards(router: Router): void {
     const roles = to.meta.roles
     if (roles && !auth.hasRole(roles)) return { name: ROUTE_NAMES.DASHBOARD }
 
+    const permissions = to.meta.permissions
+    if (permissions && !auth.can(...permissions)) return { name: ROUTE_NAMES.DASHBOARD }
+
     return true
   })
 

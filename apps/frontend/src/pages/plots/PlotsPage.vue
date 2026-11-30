@@ -5,9 +5,9 @@ import PlotMap, { type MapPlot } from '@/components/map/PlotMap.vue'
 import PlotFormModal from '@/components/plots/PlotFormModal.vue'
 import { BaseBadge, BaseButton, BaseCard, BaseIcon, BasePagination, EmptyState, PageHeader, SearchInput } from '@/components/ui'
 import { usePaginatedList } from '@/composables/usePaginatedList'
-import { DISTRICTS, ROLE_GROUPS, ROUTE_NAMES, WATER_ACCESS } from '@/constants'
-import type { Plot, PlotQuery } from '@/models'
-import { plotService } from '@/services'
+import { ROLE_GROUPS, ROUTE_NAMES, WATER_ACCESS } from '@/constants'
+import type { District, Plot, PlotQuery } from '@/models'
+import { districtService, plotService } from '@/services'
 import { useAuthStore } from '@/stores/auth.store'
 import { formatArea } from '@/utils/format'
 
@@ -20,10 +20,14 @@ const { items, meta, loading, filters, page, load } = usePaginatedList<Plot, Plo
   { search: '', district: '' },
 )
 const formOpen = ref(false)
+const districts = ref<District[]>([])
+const loadDistricts = async () => (districts.value = await districtService.list())
 
 const open = (plot: MapPlot) => router.push({ name: ROUTE_NAMES.PLOT_DETAIL, params: { id: plot.id } })
 
-onMounted(load)
+const reloadAll = () => Promise.all([load(), loadDistricts()])
+
+onMounted(reloadAll)
 </script>
 
 <template>
@@ -51,14 +55,14 @@ onMounted(load)
               Todos
             </button>
             <button
-              v-for="district in DISTRICTS"
-              :key="district"
+              v-for="d in districts"
+              :key="d.id"
               type="button"
               class="chip"
-              :class="{ 'chip--on': filters.district === district }"
-              @click="filters.district = district"
+              :class="{ 'chip--on': filters.district === d.name }"
+              @click="filters.district = d.name"
             >
-              {{ district }}
+              {{ d.name }}
             </button>
           </div>
         </div>
@@ -96,7 +100,7 @@ onMounted(load)
       </div>
     </div>
 
-    <PlotFormModal v-model:open="formOpen" @saved="load" />
+    <PlotFormModal v-model:open="formOpen" @saved="reloadAll" />
   </div>
 </template>
 

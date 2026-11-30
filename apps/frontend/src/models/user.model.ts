@@ -1,3 +1,4 @@
+import type { Permission } from '@/constants/permissions'
 import type { Role } from '@/constants/roles'
 import type { ISODate, PaginationQuery, Timestamps } from './common.model'
 
@@ -7,6 +8,8 @@ export interface User extends Timestamps {
   email: string
   role: Role
   isActive: boolean
+  /** Permisos delegados (el Administrador los tiene todos). */
+  permissions: Permission[]
   lastLoginAt?: ISODate
 }
 
@@ -23,6 +26,25 @@ export interface UpdateUserPayload {
   name?: string
   role?: Role
   isActive?: boolean
+  permissions?: Permission[]
+}
+
+export interface CreateUserPayload {
+  name: string
+  email: string
+  role: Role
+  password: string
+  permissions?: Permission[]
+}
+
+export interface ChangeOwnPasswordPayload {
+  currentPassword: string
+  newPassword: string
+}
+
+export interface District {
+  id: string
+  name: string
 }
 
 export interface UserQuery extends PaginationQuery {

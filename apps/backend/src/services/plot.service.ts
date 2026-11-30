@@ -4,7 +4,7 @@ import type { AuthUser } from '../interfaces/common/auth.interface.js'
 import type { PaginatedResult } from '../interfaces/common/pagination.interface.js'
 import type { Plot } from '../interfaces/entities/index.js'
 import type { ICropRepository, IPlotRepository } from '../interfaces/repositories/index.js'
-import type { IMapSnapshotService, IPlotService } from '../interfaces/services/index.js'
+import type { IDistrictService, IMapSnapshotService, IPlotService } from '../interfaces/services/index.js'
 import { compact, escapeRegex, resolvePagination, searchFilter, toPaginated } from '../utils/index.js'
 
 export class PlotService implements IPlotService {
@@ -12,6 +12,7 @@ export class PlotService implements IPlotService {
     private readonly plots: IPlotRepository,
     private readonly crops: ICropRepository,
     private readonly snapshots: IMapSnapshotService,
+    private readonly districts: IDistrictService,
   ) {}
 
   async list(query: PlotQueryDto): Promise<PaginatedResult<Plot>> {
@@ -31,11 +32,16 @@ export class PlotService implements IPlotService {
   }
 
   async create(dto: CreatePlotDto, actor: AuthUser): Promise<Plot> {
-    const plot = await this.plots.create({ ...dto, createdBy: actor.id })
+    // El corregimiento se normaliza contra la colección: "martinez" reutiliza "Martínez"
+    const district = await this.districts.ensure(dto.location.district, actor)
+    const plot = await this.plots.create({ ...dto, location: { ...dto.location, district: district.name }, createdBy: actor.id })
     return this.snapshots.ensure(plot) // una sola petición a Mapbox por predio
   }
 
   async update(id: string, dto: UpdatePlotDto): Promise<Plot> {
+    if (dto.location?.district) {
+      dto = { ...dto, location: { ...dto.location, district: (await this.districts.ensure(dto.location.district)).name } }
+    }
     const plot = await this.plots.updateById(id, compact(dto))
     if (!plot) throw new NotFoundException('Predio', id)
     return this.snapshots.ensure(plot) // solo vuelve a pedir la imagen si la ubicación cambió

@@ -73,6 +73,7 @@ export const request = {
   post: <T>(url: string, body?: unknown, config?: AxiosRequestConfig) =>
     http.post<T>(url, body, config).then((r) => r.data),
   patch: <T>(url: string, body?: unknown) => http.patch<T>(url, body).then((r) => r.data),
+  put: <T>(url: string, body?: unknown) => http.put<T>(url, body).then((r) => r.data),
   delete: (url: string) => http.delete(url).then(() => undefined),
 }
 

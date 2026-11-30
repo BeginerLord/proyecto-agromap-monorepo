@@ -15,6 +15,9 @@ defineProps<{
   min?: number | string
   max?: number | string
   step?: number | string
+  /** id de un <datalist> con sugerencias (permite escribir valores nuevos). */
+  list?: string
+  disabled?: boolean
 }>()
 
 const model = defineModel<string | number | null>()
@@ -34,6 +37,8 @@ const id = useId()
       :min="min"
       :max="max"
       :step="step"
+      :list="list"
+      :disabled="disabled"
       :aria-invalid="!!error"
     />
   </BaseField>

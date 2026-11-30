@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 import PlotMap from '@/components/map/PlotMap.vue'
 import { BaseButton, BaseIcon, BaseInput, BaseModal, BaseSelect, BaseTextarea } from '@/components/ui'
-import { DISTRICTS, SUN_EXPOSURE, WATER_ACCESS, toOptions } from '@/constants/labels'
+import { SUN_EXPOSURE, WATER_ACCESS, toOptions } from '@/constants/labels'
 import { useAsyncAction } from '@/composables/useAsyncAction'
 import { useGeolocation } from '@/composables/useGeolocation'
-import type { Plot } from '@/models'
-import { emptyPlotForm, plotService, type PlotForm } from '@/services'
+import type { District, Plot } from '@/models'
+import { districtService, emptyPlotForm, plotService, titleName, type PlotForm } from '@/services'
 
 const props = defineProps<{ plot?: Plot | null }>()
 const open = defineModel<boolean>('open', { required: true })
@@ -22,8 +22,23 @@ async function useMyLocation() {
   if (fix) onPick(fix)
 }
 
+const districts = ref<District[]>([])
+const districtListId = useId()
+
+/** Si lo escrito ya existe (aunque cambien mayúsculas o tildes) se reutiliza; si no, se registra como nuevo. */
+const districtMatch = computed(() => districtService.match(districts.value, form.value.district))
+const districtHint = computed(() => {
+  const typed = form.value.district.trim()
+  if (!typed) return 'Elige uno de la lista o escribe uno nuevo.'
+  if (districtMatch.value) {
+    return districtMatch.value.name === typed ? 'Corregimiento registrado.' : `Ya existe: se usará «${districtMatch.value.name}».`
+  }
+  return typed.length < 2 ? 'Escribe al menos 2 letras.' : `Nuevo corregimiento: se registrará como «${titleName(typed)}».`
+})
+
 watch(open, (value) => {
   if (!value) return
+  void districtService.list().then((list) => (districts.value = list))
   form.value = props.plot ? plotService.toForm(props.plot) : emptyPlotForm()
   geo.status.value = 'idle'
   geo.message.value = null
@@ -41,6 +56,7 @@ function onPick({ lat, lng }: { lat: number; lng: number }) {
 }
 
 async function submit() {
+  if (districtMatch.value) form.value.district = districtMatch.value.name
   const saved = await run(
     () => plotService.save(form.value, props.plot?.id),
     props.plot ? 'Predio actualizado' : 'Predio registrado',
@@ -51,7 +67,6 @@ async function submit() {
   }
 }
 
-const districtOptions = DISTRICTS.map((d) => ({ value: d, label: d }))
 </script>
 
 <template>
@@ -66,13 +81,19 @@ const districtOptions = DISTRICTS.map((d) => ({ value: d, label: d }))
         <legend class="eyebrow">Identificación</legend>
         <div class="grid grid--2">
           <BaseInput v-model="form.name" label="Nombre del predio" required :error="fieldErrors.name" />
-          <BaseSelect
+          <BaseInput
             v-model="form.district"
             label="Corregimiento"
-            :options="districtOptions"
-            placeholder="Selecciona…"
+            :list="districtListId"
+            placeholder="Escribe o elige…"
+            autocomplete="off"
             required
+            :hint="districtHint"
+            info="Si el corregimiento no está en la lista, escríbelo y quedará registrado para los próximos predios. No se duplica: «martinez», «MARTÍNEZ» y «Martínez» son el mismo."
           />
+          <datalist :id="districtListId">
+            <option v-for="d in districts" :key="d.id" :value="d.name" />
+          </datalist>
           <BaseInput v-model="form.ownerName" label="Propietario" required :error="fieldErrors['owner.name']" />
           <BaseInput v-model="form.ownerPhone" label="Teléfono" type="tel" />
           <BaseInput v-model="form.address" label="Referencia / dirección" />

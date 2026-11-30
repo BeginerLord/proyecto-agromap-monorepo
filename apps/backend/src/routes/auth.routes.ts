@@ -1,6 +1,13 @@
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox'
 import { controllers } from '../container.js'
-import { AuthResponseDto, LoginDto, MessageResponseDto, RegisterDto, errorResponses } from '../dtos/index.js'
+import {
+  AuthResponseDto,
+  ChangeOwnPasswordDto,
+  LoginDto,
+  MessageResponseDto,
+  RegisterDto,
+  errorResponses,
+} from '../dtos/index.js'
 import { env } from '../config/env.js'
 import { ForbiddenException } from '../exceptions/index.js'
 import { authenticate } from '../middlewares/index.js'
@@ -57,6 +64,20 @@ export const authRoutes: FastifyPluginAsyncTypebox = async (app) => {
       response: { 200: MessageResponseDto, 401: errorResponses[401] },
     },
     handler: ctrl.logout,
+  })
+
+  app.patch('/password', {
+    preHandler: [authenticate],
+    config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
+    schema: {
+      tags,
+      summary: 'Cambiar mi contraseña',
+      description: 'Exige la contraseña actual. Cierra las sesiones abiertas en otros equipos y renueva la actual.',
+      security: [{ cookieAuth: [] }],
+      body: ChangeOwnPasswordDto,
+      response: { 200: MessageResponseDto, 400: errorResponses[400], 401: errorResponses[401] },
+    },
+    handler: ctrl.changePassword,
   })
 
   app.get('/me', {

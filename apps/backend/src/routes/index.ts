@@ -5,6 +5,7 @@ import { commentRoutes } from './comment.routes.js'
 import { cropRoutes } from './crop.routes.js'
 import { dashboardRoutes } from './dashboard.routes.js'
 import { distributionRoutes } from './distribution.routes.js'
+import { districtRoutes } from './district.routes.js'
 import { fieldLogRoutes } from './field-log.routes.js'
 import { harvestRoutes } from './harvest.routes.js'
 import { mediaRoutes } from './media.routes.js'
@@ -29,6 +30,7 @@ export const apiRoutes: FastifyPluginAsyncTypebox = async (app) => {
   await app.register(userRoutes, { prefix: '/users' })
   await app.register(dashboardRoutes, { prefix: '/dashboard' })
   await app.register(plotRoutes, { prefix: '/plots' })
+  await app.register(districtRoutes, { prefix: '/districts' })
   await app.register(cropRoutes, { prefix: '/crops' })
   await app.register(fieldLogRoutes, { prefix: '/field-logs' })
   await app.register(harvestRoutes, { prefix: '/harvests' })

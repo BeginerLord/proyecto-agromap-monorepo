@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import { COOKIE_NAMES } from '../constants/cookies.js'
-import type { LoginDto, RegisterDto } from '../dtos/index.js'
+import type { ChangeOwnPasswordDto, LoginDto, RegisterDto } from '../dtos/index.js'
 import type { IAuthService } from '../interfaces/services/index.js'
 import { currentUser } from '../middlewares/index.js'
 import { clearAuthCookies, setAuthCookies } from '../utils/index.js'
@@ -35,6 +35,12 @@ export class AuthController {
     await this.auth.logout(currentUser(request).id)
     clearAuthCookies(reply)
     return { message: 'Sesión cerrada' }
+  }
+
+  changePassword = async (request: FastifyRequest<{ Body: ChangeOwnPasswordDto }>, reply: FastifyReply) => {
+    const { tokens } = await this.auth.changePassword(currentUser(request).id, request.body)
+    setAuthCookies(reply, tokens)
+    return { message: 'Contraseña actualizada' }
   }
 
   me = async (request: FastifyRequest) => {

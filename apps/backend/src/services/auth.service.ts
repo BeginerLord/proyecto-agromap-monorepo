@@ -1,6 +1,12 @@
 import { ROLES } from '../constants/roles.js'
-import type { RegisterDto, LoginDto } from '../dtos/index.js'
-import { ConflictException, ForbiddenException, NotFoundException, UnauthorizedException } from '../exceptions/index.js'
+import type { ChangeOwnPasswordDto, LoginDto, RegisterDto } from '../dtos/index.js'
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  NotFoundException,
+  UnauthorizedException,
+} from '../exceptions/index.js'
 import type { User, UserWithSecrets } from '../interfaces/entities/index.js'
 import type { IUserRepository } from '../interfaces/repositories/index.js'
 import type { AuthSession, IAuthService, IPasswordHasher, ITokenService } from '../interfaces/services/index.js'
@@ -55,6 +61,19 @@ export class AuthService implements IAuthService {
     const user = await this.users.findById(userId)
     if (!user) throw new NotFoundException('Usuario')
     return user
+  }
+
+  async changePassword(userId: string, dto: ChangeOwnPasswordDto): Promise<AuthSession> {
+    const user = await this.users.findByIdWithSecrets(userId)
+    if (!user || !user.isActive) throw new UnauthorizedException('La sesión ya no es válida')
+    if (!(await this.hasher.compare(dto.currentPassword, user.passwordHash))) {
+      throw new BadRequestException('La contraseña actual no es correcta')
+    }
+    if (dto.currentPassword === dto.newPassword) throw new BadRequestException('La nueva contraseña debe ser distinta de la actual')
+    await this.users.updateById(userId, { passwordHash: await this.hasher.hash(dto.newPassword) })
+    // Invalida las sesiones abiertas en otros equipos y deja iniciada la actual
+    await this.users.incrementTokenVersion(userId)
+    return this.createSession(this.stripSecrets(user), user.tokenVersion + 1)
   }
 
   private createSession(user: User, tokenVersion: number): AuthSession {

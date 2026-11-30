@@ -30,6 +30,8 @@ import type {
   UpdateDistributionPayload,
   UpdateHarvestPayload,
   UpdateUserPayload,
+  CreateUserPayload,
+  District,
   User,
   UserQuery,
 } from '@/models'
@@ -99,7 +101,15 @@ export const sensorsApi = {
 
 export const usersApi = {
   list: (query: UserQuery = {}) => request.get<Paginated<User>>('/users', { params: cleanParams(query) }),
+  create: (payload: CreateUserPayload) => request.post<User>('/users', payload),
   update: (id: string, payload: UpdateUserPayload) => request.patch<User>(`/users/${id}`, payload),
+  setPassword: (id: string, password: string) => request.put<{ message: string }>(`/users/${id}/password`, { password }),
+  remove: (id: string) => request.delete(`/users/${id}`),
+}
+
+export const districtsApi = {
+  list: () => request.get<{ data: District[] }>('/districts'),
+  create: (name: string) => request.post<District>('/districts', { name }),
 }
 
 export const reportsApi = {

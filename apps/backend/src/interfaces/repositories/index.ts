@@ -8,11 +8,13 @@ import type {
   HarvestQuality,
   PlotStatus,
 } from '../../constants/domain.js'
+import type { Permission } from '../../constants/permissions.js'
 import type { Role } from '../../constants/roles.js'
 import type {
   Comment,
   Crop,
   Device,
+  District,
   Distribution,
   DistributionItem,
   FieldLog,
@@ -39,11 +41,13 @@ export interface CreateUserData {
   email: string
   passwordHash: string
   role: Role
+  permissions?: Permission[]
 }
 export interface UpdateUserData {
   name?: string
   role?: Role
   isActive?: boolean
+  permissions?: Permission[]
   lastLoginAt?: Date
   passwordHash?: string
 }
@@ -51,6 +55,8 @@ export interface IUserRepository extends IBaseRepository<User, CreateUserData, U
   findByEmailWithSecrets(email: string): Promise<UserWithSecrets | null>
   findByIdWithSecrets(id: string): Promise<UserWithSecrets | null>
   incrementTokenVersion(id: string): Promise<void>
+  /** ¿Tiene registros a su nombre (predios, cultivos, bitácora, cosechas, jornadas, fotos, moderación)? */
+  hasActivity(id: string): Promise<boolean>
 }
 
 // ─── Predios ─────────────────────────────────────────────
@@ -241,4 +247,17 @@ export interface IReportRepository {
   fieldLogsByType(range: ReportRange): Promise<ReportRows<'fieldLogsByType'>>
   plots(range: ReportRange): Promise<ReportRows<'plots'>>
   countFieldLogs(range: ReportRange): Promise<number>
+}
+
+// ─── Corregimientos ──────────────────────────────────────
+export interface CreateDistrictData {
+  name: string
+  key: string
+  createdBy?: string
+}
+export interface IDistrictRepository extends IBaseRepository<District, CreateDistrictData> {
+  findAll(): Promise<District[]>
+  findByKey(key: string): Promise<District | null>
+  /** Corregimientos escritos hoy en los predios (para sembrar la colección la primera vez). */
+  plotDistricts(): Promise<string[]>
 }

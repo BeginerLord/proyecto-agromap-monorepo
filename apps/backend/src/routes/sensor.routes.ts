@@ -17,15 +17,16 @@ import {
   UpdateDeviceDto,
   errorResponses,
 } from '../dtos/index.js'
-import { SENSOR_KEY_HEADER, authenticate, authorize, verifySensorKey } from '../middlewares/index.js'
+import { PERMISSIONS } from '../constants/permissions.js'
+import { SENSOR_KEY_HEADER, authenticate, authorize, requirePermission, verifySensorKey } from '../middlewares/index.js'
 
 export const sensorRoutes: FastifyPluginAsyncTypebox = async (app) => {
   const ctrl = controllers.sensors
   const tags = ['Sensores (adapter)']
   const security = [{ cookieAuth: [] }]
   const managers = [authenticate, authorize(...ROLE_GROUPS.MANAGERS)]
-  // Alta, cambios y baja de dispositivos (umbrales, proveedor) son configuración: solo el administrador
-  const adminOnly = [authenticate, authorize(ROLES.ADMIN)]
+  // Alta, cambios y baja de dispositivos (umbrales, proveedor) son configuración: administrador o permiso sensors.configure
+  const adminOnly = [authenticate, requirePermission(PERMISSIONS.SENSORS_CONFIGURE)]
 
   app.get('/providers', {
     preHandler: [authenticate],

@@ -16,6 +16,7 @@ import {
   HarvestController,
   MediaController,
   PlotController,
+  DistrictController,
   PublicController,
   ReportController,
   SensorController,
@@ -30,6 +31,7 @@ import {
   HarvestRepository,
   MediaRepository,
   PlotRepository,
+  DistrictRepository,
   ReportRepository,
   SensorReadingRepository,
   UserRepository,
@@ -45,6 +47,7 @@ import {
   MapSnapshotService,
   MediaService,
   PlotService,
+  DistrictService,
   PublicService,
   ReportService,
   SensorAlertService,
@@ -62,6 +65,7 @@ export const fileStorage = createFileStorage()
 const repositories = {
   users: new UserRepository(),
   plots: new PlotRepository(),
+  districts: new DistrictRepository(),
   crops: new CropRepository(),
   fieldLogs: new FieldLogRepository(),
   harvests: new HarvestRepository(),
@@ -74,9 +78,12 @@ const repositories = {
 }
 
 // Servicios
+const districtService = new DistrictService(repositories.districts)
+
 const services = {
+  districts: districtService,
   auth: new AuthService(repositories.users, new BcryptPasswordHasher(), tokenService),
-  users: new UserService(repositories.users),
+  users: new UserService(repositories.users, new BcryptPasswordHasher()),
   plots: new PlotService(
     repositories.plots,
     repositories.crops,
@@ -85,6 +92,7 @@ const services = {
       fileStorage,
       repositories.plots,
     ),
+    districtService,
   ),
   crops: new CropService(repositories.crops, repositories.plots, repositories.harvests),
   fieldLogs: new FieldLogService(repositories.fieldLogs, repositories.crops, repositories.harvests),
@@ -134,6 +142,7 @@ export const controllers = {
   auth: new AuthController(services.auth),
   users: new UserController(services.users),
   plots: new PlotController(services.plots),
+  districts: new DistrictController(services.districts),
   crops: new CropController(services.crops),
   fieldLogs: new FieldLogController(services.fieldLogs),
   harvests: new HarvestController(services.harvests),

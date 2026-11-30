@@ -30,6 +30,7 @@ const ICONS = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
   chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  key: 'M15.5 14a5.5 5.5 0 1 0-5.2-3.7L3 17.6V21h3.4v-2.2h2.2v-2.2h2.2l1.5-1.5a5.5 5.5 0 0 0 3.2 1z M16.5 7.5h.01',
 } as const
 
 export type IconName = keyof typeof ICONS

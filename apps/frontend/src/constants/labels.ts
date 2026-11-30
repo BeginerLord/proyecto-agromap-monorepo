@@ -98,8 +98,6 @@ export const COMMENT_STATUS: Record<CommentStatus, { label: string; tone: Tone }
   rejected: { label: 'Rechazado', tone: 'clay' },
 }
 
-/** Corregimientos del piloto. */
-export const DISTRICTS = ['Martínez', 'Mateo Gómez']
 
 export const toOptions = <T extends string>(record: Record<T, string | { label: string }>) =>
   (Object.entries(record) as [T, string | { label: string }][]).map(([value, item]) => ({

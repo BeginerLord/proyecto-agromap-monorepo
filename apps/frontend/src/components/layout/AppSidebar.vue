@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import logoMark from '@/assets/logo-mark.png'
 import UdecSignature from '@/components/public/UdecSignature.vue'
 import BaseIcon, { type IconName } from '@/components/ui/BaseIcon.vue'
-import { APP_NAME, APP_SUBTITLE, ROLE_GROUPS, ROLES, ROUTE_NAMES, SENSORS_ENABLED, type RouteName } from '@/constants'
+import { APP_NAME, APP_SUBTITLE, PERMISSIONS, ROLE_GROUPS, ROUTE_NAMES, SENSORS_ENABLED, type Permission, type RouteName } from '@/constants'
 import { useAuthStore } from '@/stores/auth.store'
 
 defineProps<{ open: boolean }>()
@@ -13,8 +13,9 @@ interface NavItem {
   to: RouteName
   label: string
   icon: IconName
-  adminOnly?: boolean
   managersOnly?: boolean
+  /** Visible con alguno de estos permisos (el Administrador los tiene todos). */
+  permissions?: Permission[]
 }
 
 const sections: { title: string; items: NavItem[] }[] = [
@@ -44,7 +45,7 @@ const sections: { title: string; items: NavItem[] }[] = [
     items: [
       ...(SENSORS_ENABLED ? [{ to: ROUTE_NAMES.SENSORS, label: 'Sensores', icon: 'sensor' } as NavItem] : []),
       { to: ROUTE_NAMES.COMMENTS, label: 'Experiencias', icon: 'notebook', managersOnly: true },
-      { to: ROUTE_NAMES.USERS, label: 'Usuarios', icon: 'users', adminOnly: true },
+      { to: ROUTE_NAMES.USERS, label: 'Usuarios', icon: 'users', permissions: [PERMISSIONS.USERS_MANAGE, PERMISSIONS.USERS_PASSWORDS] },
     ],
   },
 ]
@@ -55,7 +56,7 @@ const visibleSections = computed(() =>
     ...section,
     items: section.items.filter(
       (item) =>
-        (!item.adminOnly || auth.hasRole([ROLES.ADMIN])) && (!item.managersOnly || auth.hasRole(ROLE_GROUPS.MANAGERS)),
+        (!item.permissions || auth.can(...item.permissions)) && (!item.managersOnly || auth.hasRole(ROLE_GROUPS.MANAGERS)),
     ),
   })),
 )

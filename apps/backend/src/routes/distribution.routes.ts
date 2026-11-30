@@ -1,6 +1,7 @@
 import type { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox'
 import { controllers } from '../container.js'
-import { ROLE_GROUPS, ROLES } from '../constants/roles.js'
+import { PERMISSIONS } from '../constants/permissions.js'
+import { ROLE_GROUPS } from '../constants/roles.js'
 import {
   CreateDistributionDto,
   DistributionListResponseDto,
@@ -11,7 +12,7 @@ import {
   UpdateDistributionDto,
   errorResponses,
 } from '../dtos/index.js'
-import { authenticate, authorize } from '../middlewares/index.js'
+import { authenticate, authorize, requirePermission } from '../middlewares/index.js'
 
 export const distributionRoutes: FastifyPluginAsyncTypebox = async (app) => {
   const ctrl = controllers.distributions
@@ -71,11 +72,11 @@ export const distributionRoutes: FastifyPluginAsyncTypebox = async (app) => {
   })
 
   app.delete('/:id', {
-    preHandler: [authorize(ROLES.ADMIN)],
+    preHandler: [requirePermission(PERMISSIONS.DISTRIBUTIONS_DELETE)],
     schema: {
       tags,
       security,
-      summary: 'Eliminar jornada de entrega (solo administrador)',
+      summary: 'Eliminar jornada de entrega (administrador o permiso distributions.delete)',
       description: 'Devuelve a cada cosecha los kilos descontados. Falla con 409 si la jornada tiene fotos o experiencias.',
       params: IdParamDto,
       response: { 204: { type: 'null', description: 'Eliminada' }, 403: errorResponses[403], 404: errorResponses[404], 409: errorResponses[409] },

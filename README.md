@@ -52,8 +52,17 @@ Las cuentas iniciales se crean con `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` y
 `SEED_AGRONOMIST_EMAIL` / `SEED_AGRONOMIST_PASSWORD` (`apps/backend/.env`, obligatorias para el seed).
 No hay contraseñas escritas en el código.
 
-El registro público de cuentas está cerrado (`ALLOW_REGISTRATION=false`): al panel solo entran el
-**Administrador** (acceso total) y el **Ingeniero agrónomo** (no gestiona usuarios ni configuración de sensores).
+El registro público de cuentas está cerrado (`ALLOW_REGISTRATION=false`): las cuentas las crea el
+**Administrador** (o quien tenga el permiso) desde `/panel/users`.
+
+**Usuarios y permisos:** el Administrador tiene acceso total: crea, edita, desactiva y elimina usuarios y
+asigna contraseñas. Puede otorgar permisos a usuarios concretos (`users.manage`, `users.passwords`,
+`distributions.delete`, `sensors.configure`). Quien recibe permisos no puede tocar administradores ni darse
+más permisos, y siempre queda al menos un Administrador activo. Cada usuario cambia su contraseña con el
+ícono de llave de la barra superior.
+
+**Corregimientos:** colección `districts`. Al registrar un predio se elige uno de la lista o se escribe uno
+nuevo; no se duplican aunque se escriban con otras mayúsculas, tildes o espacios.
 
 ### Corrección de datos del 30/11/2026
 

@@ -4,7 +4,7 @@ import DeviceFormModal from '@/components/sensors/DeviceFormModal.vue'
 import SparkLine from '@/components/sensors/SparkLine.vue'
 import { BaseBadge, BaseButton, BaseCard, BaseIcon, EmptyState, PageHeader } from '@/components/ui'
 import { useAsyncAction } from '@/composables/useAsyncAction'
-import { METRIC_LABELS, ROLE_GROUPS, ROLES } from '@/constants'
+import { METRIC_LABELS, PERMISSIONS, ROLE_GROUPS } from '@/constants'
 import type { Device, MetricThreshold, Plot, SensorProvider } from '@/models'
 import { plotService, sensorService, type MetricSnapshot } from '@/services'
 import { useAuthStore } from '@/stores/auth.store'
@@ -14,8 +14,8 @@ import { formatDateTime, formatNumber } from '@/utils/format'
 const auth = useAuthStore()
 const toast = useToastStore()
 const canManage = computed(() => auth.hasRole(ROLE_GROUPS.MANAGERS))
-// Alta y baja de dispositivos es configuración: solo el administrador (igual que el backend)
-const canConfigure = computed(() => auth.hasRole([ROLES.ADMIN]))
+// Alta y baja de dispositivos es configuración: administrador o permiso sensors.configure (igual que el backend)
+const canConfigure = computed(() => auth.can(PERMISSIONS.SENSORS_CONFIGURE))
 
 const enabled = ref(true)
 const providers = shallowRef<SensorProvider[]>([])
