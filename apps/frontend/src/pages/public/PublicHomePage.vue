@@ -20,6 +20,23 @@ const distributions = shallowRef<PublicDistribution[]>([])
 const photos = shallowRef<PublicMedia[]>([])
 const comments = shallowRef<PublicComment[]>([])
 
+const phases = [
+  {
+    name: 'Análisis',
+    text: 'Diagnóstico técnico y social de los predios y de la población estudiantil: caracterización del suelo, el agua y el uso anterior, y encuestas a propietarios y estudiantes.',
+  },
+  {
+    name: 'Diseño y desarrollo',
+    text: 'Planeación de la siembra con acompañamiento agronómico y construcción de la plataforma por entregas cortas, validadas con la comunidad.',
+  },
+  {
+    name: 'Protección y mantenimiento',
+    text: 'Seguimiento con bitácoras, reportes y encuestas; respaldo de los datos, seguridad de las cuentas y mejora continua del aplicativo.',
+  },
+]
+
+const cycle = ['Predio', 'Cultivo', 'Bitácora', 'Cosecha']
+
 const openPlot = (plot: MapPlot) => router.push({ name: ROUTE_NAMES.PUBLIC_PLOT, params: { id: plot.id } })
 
 onMounted(async () => {
@@ -73,6 +90,78 @@ onMounted(async () => {
       <div class="stat"><strong class="num">{{ overview.activeCrops }}</strong><span>cultivos en marcha</span></div>
       <div class="stat"><strong class="num">{{ formatKg(overview.harvestedKg) }}</strong><span>cosechados</span></div>
       <div class="stat"><strong class="num">{{ formatNumber(overview.beneficiaries) }}</strong><span>almuerzos entregados</span></div>
+    </section>
+
+    <!-- Quiénes somos -->
+    <section id="nosotros" class="section">
+      <header class="section__head">
+        <div>
+          <span class="eyebrow">Quiénes somos</span>
+          <h2>Misión, visión y metodología</h2>
+        </div>
+      </header>
+      <div class="pair">
+        <section class="block block--mission">
+          <span class="eyebrow">Misión</span>
+          <p>
+            AgroMap-Cereté es una empresa de tecnología agrícola que ofrece a productores, asociaciones y
+            organizaciones del sector agroalimentario una plataforma georreferenciada para la gestión de predios
+            periurbanos de pequeña escala en Cereté, Córdoba. Integramos el monitoreo de variables de suelo y clima y
+            el registro trazable de la producción con evidencia fotográfica, para que nuestros aliados mejoren el
+            rendimiento de sus cultivos y vinculen su cosecha con programas de apoyo alimentario, como el de los
+            estudiantes del Centro Tutorial Cereté, de la Universidad de Cartagena.
+          </p>
+        </section>
+
+        <section class="block block--vision">
+          <span class="eyebrow">Visión</span>
+          <p>
+            Para 2030, ser la plataforma de referencia en Córdoba y el Caribe colombiano para la gestión
+            georreferenciada y trazable de la agricultura periurbana de pequeña escala, reconocida por conectar la
+            producción local con programas de seguridad alimentaria y por convertir los datos de campo en decisiones
+            que mejoran el rendimiento de los cultivos, el bienestar de las familias productoras y la permanencia de
+            los estudiantes.
+          </p>
+        </section>
+      </div>
+
+      <section class="block">
+        <span class="eyebrow">Metodología del negocio</span>
+        <p>
+          AgroMap-Cereté se desarrolla bajo un enfoque iterativo e incremental, organizado en tres fases (análisis,
+          diseño y desarrollo, y protección y mantenimiento), y opera mediante un ciclo de registro georreferenciado
+          de predios, cultivos, bitácora y cosecha con evidencia fotográfica.
+        </p>
+
+        <ol class="phases">
+          <li v-for="(phase, i) in phases" :key="phase.name" class="phase">
+            <span class="phase__num">{{ i + 1 }}</span>
+            <div>
+              <h3>{{ phase.name }}</h3>
+              <p class="muted">{{ phase.text }}</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="cycle" aria-label="Ciclo de registro georreferenciado">
+          <template v-for="(step, i) in cycle" :key="step">
+            <span class="cycle__step">{{ step }}</span>
+            <span v-if="i < cycle.length - 1" class="cycle__arrow" aria-hidden="true">→</span>
+          </template>
+          <span class="cycle__note muted">con evidencia fotográfica en cada paso</span>
+        </div>
+      </section>
+
+      <section class="block">
+        <span class="eyebrow">Metodología</span>
+        <p>
+          El equipo trabaja con metodologías ágiles (Scrum y Lean UX): entregas cortas, validación constante con la
+          comunidad y un producto mínimo viable que evoluciona con lo que piden los usuarios. En campo, el piloto sigue
+          un enfoque mixto y participativo: diagnóstico técnico y social, planeación e implementación de la siembra, y
+          seguimiento y evaluación con bitácoras, reportes en AgroMap y encuestas. El proyecto es también un espacio
+          formativo: los estudiantes aprenden construyendo software real para un problema real.
+        </p>
+      </section>
     </section>
 
     <!-- Videos -->
@@ -299,9 +388,92 @@ onMounted(async () => {
 .plot-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
 }
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.block p {
+  margin: 0;
+  line-height: 1.65;
+  max-width: 75ch;
+}
+.block--mission {
+  border-top: 4px solid var(--leaf-700);
+}
+.block--vision {
+  border-top: 4px solid var(--sun-500);
+}
+.phases {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.phase {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--leaf-50);
+  border-radius: var(--radius-md);
+}
+.phase h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-md);
+}
+.phase p {
+  font-size: var(--text-sm);
+}
+.phase__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--leaf-700);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+.cycle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.cycle__step {
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--leaf-100);
+  color: var(--leaf-800);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+.cycle__arrow {
+  color: var(--ink-3);
+}
+.cycle__note {
+  font-size: var(--text-sm);
+  margin-left: var(--space-2);
+}
 @media (max-width: 900px) {
   .hero,
-  .map-grid {
+  .map-grid,
+  .pair,
+  .phases {
     grid-template-columns: 1fr;
   }
   .hero {
