@@ -22,20 +22,18 @@ const comments = shallowRef<PublicComment[]>([])
 
 const phases = [
   {
-    name: 'Análisis',
-    text: 'Diagnóstico técnico y social de los predios y de la población estudiantil: caracterización del suelo, el agua y el uso anterior, y encuestas a propietarios y estudiantes.',
+    name: 'Análisis y caracterización de los actores involucrados',
+    text: 'Diseño de investigación cuantitativo, no experimental y descriptivo.',
   },
   {
-    name: 'Diseño y desarrollo',
-    text: 'Planeación de la siembra con acompañamiento agronómico y construcción de la plataforma por entregas cortas, validadas con la comunidad.',
+    name: 'Diseño y desarrollo de la solución tecnológica',
+    text: 'Metodología de desarrollo de software.',
   },
   {
-    name: 'Protección y mantenimiento',
-    text: 'Seguimiento con bitácoras, reportes y encuestas; respaldo de los datos, seguridad de las cuentas y mejora continua del aplicativo.',
+    name: 'Pruebas, validación y evaluación de la solución',
+    text: 'Proceso de pruebas y evaluación tecnológica.',
   },
 ]
-
-const cycle = ['Predio', 'Cultivo', 'Bitácora', 'Cosecha']
 
 const openPlot = (plot: MapPlot) => router.push({ name: ROUTE_NAMES.PUBLIC_PLOT, params: { id: plot.id } })
 
@@ -97,7 +95,7 @@ onMounted(async () => {
       <header class="section__head">
         <div>
           <span class="eyebrow">Quiénes somos</span>
-          <h2>Misión, visión y metodología</h2>
+          <h2>Misión y visión</h2>
         </div>
       </header>
       <div class="pair">
@@ -125,44 +123,28 @@ onMounted(async () => {
           </p>
         </section>
       </div>
+    </section>
 
-      <section class="block">
-        <span class="eyebrow">Metodología del negocio</span>
-        <p>
-          AgroMap-Cereté se desarrolla bajo un enfoque iterativo e incremental, organizado en tres fases (análisis,
-          diseño y desarrollo, y protección y mantenimiento), y opera mediante un ciclo de registro georreferenciado
-          de predios, cultivos, bitácora y cosecha con evidencia fotográfica.
-        </p>
-
+    <!-- Metodología -->
+    <section id="metodologia" class="section">
+      <header class="section__head">
+        <div>
+          <span class="eyebrow">Cómo trabajamos</span>
+          <h2>Metodología</h2>
+        </div>
+      </header>
+      <div class="block">
+        <p>AgroMap-Cereté se desarrolló con la metodología ágil Scrum, organizada en tres fases:</p>
         <ol class="phases">
           <li v-for="(phase, i) in phases" :key="phase.name" class="phase">
             <span class="phase__num">{{ i + 1 }}</span>
             <div>
-              <h3>{{ phase.name }}</h3>
+              <h3>Fase {{ i + 1 }}. {{ phase.name }}</h3>
               <p class="muted">{{ phase.text }}</p>
             </div>
           </li>
         </ol>
-
-        <div class="cycle" aria-label="Ciclo de registro georreferenciado">
-          <template v-for="(step, i) in cycle" :key="step">
-            <span class="cycle__step">{{ step }}</span>
-            <span v-if="i < cycle.length - 1" class="cycle__arrow" aria-hidden="true">→</span>
-          </template>
-          <span class="cycle__note muted">con evidencia fotográfica en cada paso</span>
-        </div>
-      </section>
-
-      <section class="block">
-        <span class="eyebrow">Metodología</span>
-        <p>
-          El equipo trabaja con metodologías ágiles (Scrum y Lean UX): entregas cortas, validación constante con la
-          comunidad y un producto mínimo viable que evoluciona con lo que piden los usuarios. En campo, el piloto sigue
-          un enfoque mixto y participativo: diagnóstico técnico y social, planeación e implementación de la siembra, y
-          seguimiento y evaluación con bitácoras, reportes en AgroMap y encuestas. El proyecto es también un espacio
-          formativo: los estudiantes aprenden construyendo software real para un problema real.
-        </p>
-      </section>
+      </div>
     </section>
 
     <!-- Videos -->
@@ -447,28 +429,6 @@ onMounted(async () => {
   color: #fff;
   font-weight: 600;
   font-size: var(--text-sm);
-}
-.cycle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-}
-.cycle__step {
-  padding: var(--space-1) var(--space-4);
-  border-radius: var(--radius-pill);
-  background: var(--leaf-100);
-  color: var(--leaf-800);
-  font-weight: 600;
-  font-size: var(--text-sm);
-}
-.cycle__arrow {
-  color: var(--ink-3);
-}
-.cycle__note {
-  font-size: var(--text-sm);
-  margin-left: var(--space-2);
 }
 @media (max-width: 900px) {
   .hero,
