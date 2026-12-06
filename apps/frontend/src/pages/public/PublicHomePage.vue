@@ -116,11 +116,12 @@ onMounted(async () => {
         <section class="block block--vision">
           <span class="eyebrow">Visión</span>
           <p>
-            Para 2030, ser la plataforma de referencia en Córdoba y el Caribe colombiano para la gestión
-            georreferenciada y trazable de la agricultura periurbana de pequeña escala, reconocida por conectar la
-            producción local con programas de seguridad alimentaria y por convertir los datos de campo en decisiones
-            que mejoran el rendimiento de los cultivos, el bienestar de las familias productoras y la permanencia de
-            los estudiantes.
+            Para 2032, AgroMap-Cereté será la empresa de tecnología agrícola de referencia en el Caribe colombiano
+            para la gestión georreferenciada y la trazabilidad de predios periurbanos de pequeña escala. Seremos
+            reconocidos por integrar sensores de suelo y clima en terreno, alertas agronómicas automáticas y
+            analítica de datos productivos, que permitan a nuestros aliados aumentar el rendimiento de sus cultivos,
+            usar el agua de forma más eficiente y consolidar cadenas de suministro cortas vinculadas a programas de
+            seguridad alimentaria.
           </p>
         </section>
       </div>
